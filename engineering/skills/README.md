@@ -101,3 +101,7 @@ See [ADR-002: Unified Media Capability Architecture](../../docs/architecture/ADR
 | [B-roll provenance](broll-provenance/SKILL.md) | Sourcing and placing evidence-led cutaways | gitethanwoo/video-editing |
 
 See [External Skill Library Intake 001](../../docs/research/external-skill-library-intake-001.md) for inspected sources, revision/blob identifiers, adaptations and limits.
+
+## Skill evaluation laboratory
+
+Use [Skill Evaluation Laboratory 001](../../docs/evaluation/skill-evaluation-lab-001.md) and `psf_eval.skill_evaluation` to validate paired baseline/treatment records. The module is a record contract and descriptive score calculator, not an agent runner or proof of skill efficacy. Treatment critical failures veto average scores. Do not mark skills effective until realistic paired runs and regression cases are reviewed.
