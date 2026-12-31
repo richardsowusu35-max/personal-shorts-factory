@@ -107,3 +107,16 @@ See [External Skill Library Intake 001](../../docs/research/external-skill-libra
 Use [Skill Evaluation Laboratory 001](../../docs/evaluation/skill-evaluation-lab-001.md) and `psf_eval.skill_evaluation` to validate paired baseline/treatment records. The module is a record contract and descriptive score calculator, not an agent runner or proof of skill efficacy. Treatment critical failures veto average scores. Do not mark skills effective until realistic paired runs and regression cases are reviewed.
 
 | [Engine cooperation](engine-cooperation/SKILL.md) | Connecting editorial forks, restoration, motion, animation and mastering workers through typed assets and tested processing graphs |
+
+
+## Live execution and operations
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Live media workflow](live-media-workflow/SKILL.md) | Running observable, resumable media jobs, batch processing or live-segment workflows | Event journal, stage manifest, verified artifacts, recovery history and human release decision |
+
+The live workflow is informed by SVT Encore's queue/worker/progress design, ClippyMe's durable jobs/checkpoint recovery, and MediaSkills' probe-before-transform discipline. See [Live Media Workflow Source Adoption 001](../../docs/research/live-media-workflow-source-adoption-001.md).
+
+## Real media inspection
+
+`psf_eval.ffprobe_inspector.FFprobeInspector` performs read-only FFprobe inspection, normalizes media metadata, records source SHA-256/size and retains the raw probe response. Run `tests/test_ffprobe_inspector.py` and the dedicated `PSF Live Media Inspection` workflow to verify actual FFmpeg-generated fixtures. This is an inspector, not yet a transcoder, scheduler or live-stream monitor.
