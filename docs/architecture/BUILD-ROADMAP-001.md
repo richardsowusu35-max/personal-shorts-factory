@@ -94,3 +94,8 @@ Added src/psf_eval/growth_store.py, tests, and src/psf_eval/growth_csv.py. The S
 - Mission 023: controlled hook experiment analysis with exposure-aware comparisons, confidence/uncertainty and repeated-test promotion rules.
 - Mission 024: operator growth dashboard and human review workflow.
 - Mission 025: optional authorized distribution adapters after platform policy, rights, account authorization, idempotency and human release checks. Publishing remains disabled until separately approved.
+
+
+## Mission 026 — cross-platform research intelligence connector
+
+Reviewed Panniantong/Agent-Reach at commit 6b0b283ef90c6078ba1e49d84bfd8b1b24b05722. Adapted its source-routing and evidence-gathering patterns into ADR-006 and the agent-reach-research-intelligence skill. Scope includes public web, video transcripts, community discussions, creator examples and GitHub engineering research. Upstream documentation contains a browser-session import inconsistency; PSF prohibits cookie import regardless. Runtime installation, authenticated channels and hosted-service use are deferred pending security, licence, policy and compatibility gates. No live channel test or audience lift is claimed.
