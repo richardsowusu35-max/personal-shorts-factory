@@ -52,7 +52,7 @@ Load only the skills relevant to the task; do not invoke every skill for every c
 - Use supply-chain-security for dependencies, CI workflows, containers, model downloads and releases.
 - Use observability-and-recovery for long-running jobs, retries, idempotency and crash recovery.
 
-Specialist outputs must feed the same evidence ledger and decision record. Research recommends; implementation changes code; independent review challenges the change; verification reports actual results. Do not treat simulated role perspectives as real external expert approval.
+- Use live-caption-engineering whenever speech recognition, word timing, subtitle generation, animated captions or caption QA is involved.\n- Use hook-intelligence whenever choosing or editing a clip opening, evaluating its first seconds, or testing alternate hooks.\n- For a caption-related code change, run the caption contract tests and inspect rendered media; passing schema tests alone does not prove synchronization or visual quality.\n- Hook scores are editorial evidence, not predicted virality; retain source context and a control version.\n\nSpecialist outputs must feed the same evidence ledger and decision record. Research recommends; implementation changes code; independent review challenges the change; verification reports actual results. Do not treat simulated role perspectives as real external expert approval.
 
 ## Integration discipline
 
