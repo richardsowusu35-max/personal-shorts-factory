@@ -1,0 +1,33 @@
+# Copy to a private runtime location and edit there.
+# Never put real credentials, private media paths, or account identifiers in Git.
+
+mission:
+  id: "mission-001"
+  environment: "experiment"
+  public_publishing_enabled: false
+  require_human_approval: true
+
+source:
+  source_id: "REPLACE_WITH_PRIVATE_SOURCE_ID"
+  rights_record_id: "REPLACE_WITH_PRIVATE_RIGHTS_RECORD_ID"
+  permission_verified: false
+  input_path: "/private/runtime/path/source.mp4"
+
+processing:
+  engine: "openshorts"
+  engine_version: "PIN_AFTER_VALIDATION"
+  aspect_ratio: "9:16"
+  target_clip_count: 5
+  captions_enabled: true
+
+quality_gates:
+  require_playable_mp4: true
+  require_complete_context: true
+  require_caption_review: true
+  require_audio_review: true
+  require_human_review: true
+
+publishing:
+  mode: "disabled"
+  destinations: []
+  require_per_clip_approval: true
