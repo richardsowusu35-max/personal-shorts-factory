@@ -51,3 +51,9 @@ A skill is not successful because its prose sounds comprehensive. It must improv
 ## Provenance
 
 Inspired by measured skill-evaluation patterns described in [MatiDegli/engineering-skills](https://github.com/MatiDegli/engineering-skills) and the repository-only evaluation design described in [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills). No upstream evaluation files, prompts or code are copied.
+
+## Executable evaluation records
+
+Use `psf_eval.skill_evaluation` for versioned cases and paired run records. Keep the same case, task digest, model, runtime and toolset across baseline/treatment. Pin the exact candidate skill SHA on treatment runs. Score all six dimensions from 0–4 with human evidence notes. Any treatment critical failure overrides the numeric average. The computed delta is descriptive, not statistical proof.
+
+See [Skill Evaluation Laboratory 001](../../docs/evaluation/skill-evaluation-lab-001.md) for the first four skill-specific cases, seeded failure modes, pilot requirements and limits.
