@@ -191,3 +191,12 @@ Use `psf_eval.campaign_batch.CampaignBatchPlanner` after a campaign reaches `rea
 ### Controlled batch execution
 
 Use `psf_eval.campaign_batch_executor.CampaignBatchExecutor` only after the campaign is in `processing` and the persisted plan has been reviewed. Pass explicit operator rights confirmation and the exact registered campaign rights-record ID as the evidence reference. The executor creates a durable local job and attaches it to the campaign after OpenShorts accepts the request. Inspect the campaign manifest for task status and engine references. A `submitted-unverified` task must be reconciled manually; never resubmit blindly. This adapter has mocked contract tests only until a live self-hosted engine test passes.
+
+
+## Ultra Pro production and finishing
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Ultra Pro production](ultra-pro-production/SKILL.md) | Every professional campaign clip and finishing/release decision | Finishing graph, provenance, seven-dimension evidence scorecard, defect report and human decision |
+
+The psf_eval.ultra_pro module defines versioned production profile and quality-gate contracts. It does not render, measure subjective quality automatically or certify broadcast compliance. See [ADR-008](../../docs/architecture/ADR-008-ultra-pro-production-standard.md).
