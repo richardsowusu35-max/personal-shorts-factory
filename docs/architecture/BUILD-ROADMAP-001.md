@@ -1,0 +1,59 @@
+# PSF Build Roadmap 001 — Complete System, Fast Verified Delivery
+
+**Date:** 2026-12-31
+**Branch:** mission-001/integration-foundation
+**Principle:** Parallelize independent work; serialize irreversible integration gates. Every mission ends with code, tests, evidence and a decision.
+
+## Mission sequence
+
+| Mission | Deliverable | Exit evidence |
+|---|---|---|
+| 010 | FFprobe source inspector | Real generated fixture inspected by CI; malformed inputs fail safely |
+| 011 | FFmpeg execution worker | Real transcode, progress parsing, cancellation/timeout, output probe + full decode, immutable source |
+| 012 | Durable job/event runtime | Persisted state machine, ordered events, idempotency, restart recovery tests |
+| 013 | Local private vertical slice | Authorized source -> inspect -> transcode -> artifact manifest -> private preview |
+| 014 | Primary editorial adapter (OpenShorts) | Async submit/poll/cancel, candidate normalization, rights gate, fixture end-to-end |
+| 015 | Transcription + highlight evaluation | Word timing, transcript provenance, human-labelled benchmark and selection quality |
+| 016 | Reframe/caption production | Vertical crop, speaker tracking, captions, timing and readable-output QA |
+| 017 | Operator review interface | Job timeline, event stream, candidate player, annotations and explicit approval |
+| 018 | Production persistence/security | PostgreSQL, object storage, authentication, worker sandbox, backups and audit |
+| 019 | Private production pilot | Repeated real workloads, recovery drills, cost/resource measurements and acceptance |
+| 020 | Secondary workers | ClippyMe challenger; restoration/motion/animation adapters only where validated |
+| 021 | Live segment workflows | Authorized segment ingest, timecode continuity, rolling buffer, latency/recovery tests |
+| 022 | Controlled delivery | Export manifests, destination-specific policy and approval tokens; publishing remains separately gated |
+
+## Fast execution strategy
+
+### Parallel workstreams
+A. Runtime contracts and scheduler.
+B. FFmpeg and media signal pipeline.
+C. Editorial intelligence and adapter evaluation.
+D. Review/quality and human workflow.
+E. Security, rights, storage and operations.
+
+Workstreams may proceed in parallel once interfaces are stable. Integration occurs only against versioned contracts and synthetic fixtures first.
+
+### Do not parallelize these risky steps
+- Do not connect two full editorial engines in the same pipeline before one has passed.
+- Do not add restoration, interpolation and generative stages before a baseline is measured.
+- Do not implement publishing before rights, security, quality and review are proven.
+- Do not build distributed infrastructure before a local vertical slice establishes workload needs.
+
+## Definition of done for every mission
+1. Requirement and failure modes stated.
+2. Tests written before or alongside implementation.
+3. Source files read back from the target branch.
+4. Unit tests and realistic integration tests run.
+5. Logs and test counts checked; skipped tests reported.
+6. Security/rights/licence implications documented.
+7. README and skill routing updated.
+8. Commit SHA and rollback path recorded.
+9. Explicitly list what is still not proven.
+
+## First 3 immediate actions
+1. Run and confirm the FFprobe fixture test in CI (the previous 66-test run preceded its inclusion).
+2. Implement FFmpeg worker using -progress pipe:1, -nostdin, fixed argument arrays, bounded timeout, cancellation and unique partial output.
+3. Independently FFprobe and fully decode output; hash source before/after; write an artifact manifest.
+
+## Performance and cost gates
+Measure wall time, CPU, peak memory, VRAM, temporary disk, output size, queue wait, retries and cost per approved minute. Do not state an SLA or production throughput before representative workload measurements.
