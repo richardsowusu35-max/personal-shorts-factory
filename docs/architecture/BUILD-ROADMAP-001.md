@@ -147,3 +147,19 @@ Added `src/psf_eval/campaign_batch.py` and tests. The planner creates a durable,
 - **M032:** rendered-artifact review interface and factual/brand/accessibility QA.
 - **M033:** first-party campaign analytics and cohort-aware reporting.
 - **M034:** separately authorized distribution adapters; public publishing remains disabled until all authorization and quality gates pass.
+
+
+
+## Mission 030 — controlled campaign batch submission
+
+Implemented `src/psf_eval/campaign_batch_executor.py` and tests. The executor requires a processing campaign, explicit operator rights confirmation and an evidence reference exactly matching the campaign's registered rights record. It rechecks source integrity immediately before submission, submits one planned task per source through the existing OpenShorts adapter, creates a durable local PSF job, links it to the campaign and stores the remote engine job ID. Submission outcomes are reflected in the campaign manifest and append-only event history; filesystem source paths are omitted from the manifest. Duplicate submissions are not repeated; uncertain remote acceptance is marked `submitted-unverified` and quarantined from automatic retry.
+
+Verification: unit CI passed 187 tests (7 FFmpeg-dependent skips); FFmpeg-enabled CI passed all 194 tests using FFmpeg 8.0.1 and FFprobe. The OpenShorts adapter is tested with a fake server/client boundary; no live OpenShorts service has been run. This is controlled submission orchestration, not proof of actual engine output.
+
+### Next missions
+
+- **M031:** remote job polling, restart-safe reconciliation, candidate normalization and secure artifact retrieval/asset registration.
+- **M032:** platform-specific render matrix and export manifests, using verified candidate artifacts.
+- **M033:** rendered-clip review workspace and factual/brand/accessibility QA.
+- **M034:** first-party campaign analytics and cohort-aware reporting.
+- **M035:** separately authorized distribution adapters; no automatic public publishing before platform policy, account scopes, receipts, rights and human release are verified.
