@@ -116,3 +116,17 @@ Added `src/psf_eval/campaigns.py` with campaign brief, objective/state, per-plat
 - **M033:** controlled scheduling/distribution only after policy, OAuth scopes, idempotency, platform receipts and explicit operator authorization.
 
 First pilot acceptance: one campaign, authorized source media, five timecoded candidates, alternative source-faithful hooks, one platform profile, private verified exports, human decisions and a complete provenance manifest. No automatic public publishing.
+
+
+
+## Mission 028 — persistent campaign workspace
+
+Implemented `src/psf_eval/campaign_workspace.py` and integration tests. The workspace shares the existing SQLite database with `SQLiteAssetRegistry` and `SQLiteJobStore`; it does not duplicate their records. It creates idempotent campaign briefs with source/rights checks, attaches existing jobs, persists timecoded clip candidates, records human reviewer identity and notes, and generates a campaign manifest containing source hashes, job snapshots, clips and append-only events. Campaign transitions are gated: all clips must be human-approved before campaign approval, and an explicit authorization reference is required for the internal delivery-authorized state. Public publishing remains disabled. Unit CI is running; FFmpeg-enabled CI is a separate gate. SQLite remains a single-node pilot, not a multi-user production database.
+
+### Next implementation steps
+
+- **M029:** campaign batch planner — turn registered source assets into queued editorial jobs and a reviewable candidate queue; use one primary editorial engine per clip.
+- **M030:** platform render planner and export manifest — generate per-platform render requests from versioned profiles and validate every output.
+- **M031:** review workspace — media preview, notes, revisions, approval, accessibility and brand/factual checks.
+- **M032:** campaign analytics — ingest owner-authorized platform exports, connect post receipts, and produce cohort-aware campaign reports.
+- **M033:** authorized delivery — separate opt-in publishing adapters, official scopes, idempotency, receipts and operator release. No publishing before explicit authorization and platform-policy verification.
