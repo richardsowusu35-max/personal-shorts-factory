@@ -49,7 +49,7 @@ def test_register_is_idempotent_for_same_asset_job_and_role(tmp_path):
 def test_rejects_file_changed_after_probe(tmp_path):
     _,_,registry=setup(tmp_path)
     media=tmp_path/"source.mp4"; media.write_bytes(b"before")
-    asset=make_asset(media); media.write_bytes(b"after!!")
+    asset=make_asset(media); media.write_bytes(b"after!")
     with pytest.raises(AssetRegistryError,match="SHA-256"):
         registry.register(asset,job_id="job-1",role="source",created_at="2026-12-31T00:00:00+00:00")
 
