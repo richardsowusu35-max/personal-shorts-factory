@@ -165,3 +165,11 @@ Connects the file-backed SQLite job/event store to the bounded FFmpeg worker: de
 - [Mission 014 report](docs/testing/mission-014-openshorts-adapter.md)
 
 The adapter submits rights-confirmed local files to a trusted self-hosted OpenShorts endpoint, polls asynchronous job state and normalizes candidate clip metadata. It deliberately exposes no publishing method and does not yet retrieve or accept output artifacts. Mocked adapter contract tests passed in CI #18 (107 tests); live engine execution and output-quality validation remain outstanding.
+
+
+### Mission 015 — secure artifact ingestion
+
+- [Artifact retriever](src/psf_eval/artifact_retrieval.py)
+- [Artifact retrieval tests](tests/test_artifact_retrieval.py)
+
+Mission 015 adds bounded same-origin retrieval, redirect rejection, deterministic PSF filenames, no-overwrite promotion, FFprobe inspection, duration checks, full FFmpeg decode and SHA-256 provenance. CI and live OpenShorts-server execution are separate acceptance gates.
