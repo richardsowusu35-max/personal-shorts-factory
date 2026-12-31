@@ -103,3 +103,29 @@ def test_job_listing_returns_source_and_derived_assets(tmp_path):
         transformation_id="clip",capability_id="engine",parameter_digest="d"*64,validation_record_id="qa")
     assert len(registry.list_for_job("job-1"))==2
 
+
+def test_register_retrieved_artifact_requires_decode_and_records_parent_lineage(tmp_path):
+    from types import SimpleNamespace
+    _,_,registry=setup(tmp_path)
+    source=tmp_path/"source.mp4"; source.write_bytes(b"source")
+    registry.register(make_asset(source),job_id="job-1",role="source",created_at="now")
+    clip=tmp_path/"clip.mp4"; clip.write_bytes(b"clip")
+    profile=SimpleNamespace(container="mp4",video_codec="h264",width=320,height=240)
+    inspection=SimpleNamespace(profile=profile)
+    artifact=SimpleNamespace(decode_verified=True,inspection=inspection,path=str(clip),
+        sha256=hashlib.sha256(b"clip").hexdigest(),byte_size=4,engine_job_id="engine-1",clip_index=2)
+    assert registry.register_retrieved_artifact(artifact,asset_id="derived-1",
+        source_asset_id="asset-1",job_id="job-1",rights_record_id="rights-1",
+        created_at="later",parameter_digest="e"*64,validation_record_id="decode-qa")
+    record=registry.get("derived-1")
+    assert record.asset.parent_asset_id=="asset-1"
+    assert record.asset.provenance_ref=="openshorts://jobs/engine-1/clips/2"
+
+def test_register_retrieved_artifact_rejects_unverified_decode(tmp_path):
+    from types import SimpleNamespace
+    _,_,registry=setup(tmp_path)
+    artifact=SimpleNamespace(decode_verified=False,inspection=object())
+    with pytest.raises(AssetRegistryError,match="full decode"):
+        registry.register_retrieved_artifact(artifact,asset_id="x",source_asset_id="missing",
+            job_id="job-1",rights_record_id="rights-1",created_at="now",
+            parameter_digest="f"*64,validation_record_id="qa")
