@@ -94,3 +94,5 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Before invoking FFprobe/FFmpeg wrappers or media scripts, load media-command-library; inspect first, use verified paths and structured outputs, preserve originals and validate candidate outputs.
 - When learning from a reference film, use reference-film-analysis and distinguish measured, observed and interpreted claims. Do not copy a creator's distinctive expression as a default.
 - For external cutaways, use broll-provenance; preserve source URLs, creator, rights basis, time ranges, transcript anchors and approval state.
+
+- Skill performance claims: use `psf_eval.skill_evaluation` and docs/evaluation/skill-evaluation-lab-001.md. Pin task/toolset/model/runtime; compare baseline vs treatment; require human evidence-backed scores; critical safety/rights failures veto any mean score. The evaluator validates records only and does not execute agents or certify quality.
