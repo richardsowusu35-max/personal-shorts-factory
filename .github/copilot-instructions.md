@@ -134,3 +134,14 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 
 
 - For creator-authorized analytics CSV files, use first-party-analytics-ingestion and psf_eval.growth_csv. Require explicit column mappings and source provenance; never convert blank metrics to zero. Store normalized observations through psf_eval.growth_store. No unofficial login scraping or cookie-based access.
+
+
+## Agent Reach and cross-platform research
+
+- Use agent-reach-research-intelligence for bounded research across public web, YouTube transcripts, Reddit/community discussions, public creator examples, GitHub and other verified channels.
+- Prefer official APIs, first-party exports and anonymous public sources. Agent Reach is a candidate connector, not an assumed installed tool.
+- Pin upstream versions and verify each channel action. Declared channel support is not proof of complete data retrieval.
+- Do not import, request, expose, log or store browser cookies, passwords, tokens or browser profiles. Do not automate login, bypass access controls, solve CAPTCHAs, evade rate limits or rotate accounts/backends to bypass blocks.
+- Stop on login requirements, platform blocks, rate limits or unclear permission. Preserve source URL, query, retrieval time, publication time, backend, completeness and provenance.
+- Upstream documentation currently conflicts about Chrome-cookie import; PSF's stricter no-cookie policy applies regardless. See ADR-006 and the source-adoption report.
+- Do not install Agent Reach in Android or production until platform/browser compatibility, dependency licences and security are independently tested.
