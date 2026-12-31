@@ -73,14 +73,14 @@ def test_platform_profile_duration_and_target_are_bounded():
 
 def test_valid_campaign_clip_for_selected_platforms():
     assert validate_campaign_clip(
-        clip(), brief(), source_durations={"asset-source-1": 120},
+        clip(), brief=brief(), source_durations={"asset-source-1": 120},
     ) == []
 
 
 def test_clip_rejects_unreviewed_context_and_false_hook():
     errors = validate_campaign_clip(
         clip(context_reviewed=False, source_fidelity_confirmed=False),
-        brief(), source_durations={"asset-source-1": 120},
+        brief=brief(), source_durations={"asset-source-1": 120},
     )
     assert "surrounding source context must be reviewed" in errors
     assert "source fidelity must be confirmed" in errors
@@ -89,7 +89,7 @@ def test_clip_rejects_unreviewed_context_and_false_hook():
 def test_clip_rejects_unselected_platform_and_out_of_source_range():
     errors = validate_campaign_clip(
         clip(platform_specs=(spec("instagram_reels"),), end_seconds=140),
-        brief(), source_durations={"asset-source-1": 120},
+        brief=brief(), source_durations={"asset-source-1": 120},
     )
     assert "clip end exceeds source duration" in errors
     assert "clip includes a platform not selected in campaign brief" in errors
@@ -97,7 +97,7 @@ def test_clip_rejects_unselected_platform_and_out_of_source_range():
 
 def test_approved_clip_requires_human_reviewer():
     errors = validate_campaign_clip(
-        clip(state=ClipState.APPROVED), brief(),
+        clip(state=ClipState.APPROVED), brief=brief(),
         source_durations={"asset-source-1": 120},
     )
     assert "approved clip requires a human reviewer" in errors
@@ -105,7 +105,7 @@ def test_approved_clip_requires_human_reviewer():
 
 def test_campaign_mismatch_and_nonfinite_time_fail():
     errors = validate_campaign_clip(
-        clip(campaign_id="other", start_seconds=float("nan")), brief(),
+        clip(campaign_id="other", start_seconds=float("nan")), brief=brief(),
         source_durations={"asset-source-1": 120},
     )
     assert "clip campaign_id does not match campaign brief" in errors
