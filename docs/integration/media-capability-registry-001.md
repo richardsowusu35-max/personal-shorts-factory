@@ -102,3 +102,14 @@ Restoration and delivery candidates:
 See [ADR-003 Cooperative Media Production System](../architecture/ADR-003-cooperative-media-production-system.md) for the processing graphs, shared exchange contract, compatibility gates, 8K policy, animation branch, failure recovery and implementation order.
 
 No additional worker in this section is installed or production-approved by this documentation update.
+
+
+## Executable interoperability foundation
+
+The first shared interchange contract is implemented in `src/psf_eval/engine_interop.py`:
+- `MediaProfile`: normalized probe facts for container, codecs, geometry, rational frame rate, pixel format, bit depth, colour/HDR metadata, audio and VFR.
+- `MediaInputRequirements`: worker-declared accepted media envelope.
+- `validate_media_handoff`: rejects incompatible or missing required properties before a worker receives an asset.
+- `MediaStageRequest`, `MediaStageJob`, and `MediaStageAdapter`: common submit/preflight/status/cancel boundary for non-editorial specialist stages.
+
+Regression tests are in `tests/test_engine_interop.py`. The fake adapter tests the protocol shape only; it does not execute media or establish compatibility with OpenShorts, ClippyMe, Blender, Video2X or any other real engine. A production adapter must obtain MediaProfile from independent FFprobe-like inspection, not trust self-reported engine metadata.
