@@ -237,3 +237,11 @@ Campaigns now have explicit contracts for objective, audience, message, CTA, rig
 - [Campaign workspace tests](tests/test_campaign_workspace.py)
 
 Mission 028 joins campaign briefs to the existing SQLite asset registry and durable job journal. It validates that source assets exist and carry the campaign's registered rights reference, persists platform-specific clip candidates and source timecodes, attaches existing jobs, records reviewer decisions and notes, and emits a campaign manifest with source hashes, job snapshots, clips and audit events. Campaign state transitions require all clips to be human-approved before campaign approval and an explicit authorization reference before the internal delivery-authorized state. The manifest explicitly keeps public publishing disabled. This is a local/single-node pilot repository, not a distributed production service or a full review UI.
+
+
+### Mission 029 — persistent campaign batch planner
+
+- [Campaign batch planner](src/psf_eval/campaign_batch.py)
+- [Batch planner tests](tests/test_campaign_batch.py)
+
+Mission 029 builds a deterministic, persisted request plan for each authorized campaign source. It checks campaign readiness, source rights references, source-file existence, byte size and SHA-256 stability, probed duration, and bounded OpenShorts clip-count/duration parameters. It produces one bounded task per registered source and supports restart-safe retrieval and idempotent plan IDs. It does **not** submit jobs to OpenShorts or claim that the engine is live. Unit CI: 180 passed, 7 FFmpeg-dependent skipped. FFmpeg-enabled workflow is still being verified for the latest batch-planner commit.
