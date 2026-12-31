@@ -28,13 +28,16 @@ def normalize_clippyme_status(
     payload: Mapping[str, object],
     *,
     psf_job_id: str,
+    external_job_id: str,
     engine_revision: str,
     submitted_at: str,
 ) -> JobHandle:
-    """Map ClippyMe's status strings without treating unknown states as success."""
-    external_job_id = payload.get("job_id", psf_job_id)
+    """Map status while retaining the external ID returned by submission."""
     if not isinstance(external_job_id, str) or not external_job_id.strip():
-        raise ValueError("ClippyMe job identifier is missing")
+        raise ValueError("ClippyMe external job identifier is missing")
+    payload_job_id = payload.get("job_id")
+    if payload_job_id is not None and payload_job_id != external_job_id:
+        raise ValueError("ClippyMe status payload job_id does not match the submitted job")
     raw_status = payload.get("status")
     if not isinstance(raw_status, str):
         state = JobState.UNKNOWN
