@@ -209,7 +209,7 @@ class SQLiteGrowthStore:
         if variant.role not in {"control", "treatment"}:
             raise GrowthStoreError("variant role must be control or treatment")
         if set(variant.hook_layers) != {"visual", "verbal", "on_screen_text"}:
-            raise GrowthStoreError("hook must contain visual, verbal and on_screen_text layers")
+            raise GrowthStoreError("hook must contain all three layers: visual, verbal and on_screen_text")
         if not all(_nonblank(v) for v in variant.hook_layers.values()):
             raise GrowthStoreError("all hook layers must be non-empty")
         if variant.score_out_of_100 is not None and (
