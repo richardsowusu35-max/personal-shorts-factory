@@ -45,6 +45,19 @@ class UltraProProfile:
     require_full_decode: bool = True
     require_human_review: bool = True
 
+    def __post_init__(self) -> None:
+        if not self.profile_id.strip():
+            raise ValueError("profile_id is required")
+        if self.target_width <= 0 or self.target_height <= 0:
+            raise ValueError("target dimensions must be positive")
+        if not self.target_aspect_ratio.strip():
+            raise ValueError("target_aspect_ratio is required")
+        if not (math.isfinite(self.minimum_fps) and math.isfinite(self.maximum_fps)
+                and 0 < self.minimum_fps <= self.maximum_fps):
+            raise ValueError("frame-rate bounds must be finite, positive and ordered")
+        if not math.isfinite(self.minimum_dimension_score) or not 0 <= self.minimum_dimension_score <= 100:
+            raise ValueError("minimum_dimension_score must be between 0 and 100")
+
 
 @dataclass(frozen=True)
 class DimensionEvidence:
@@ -93,6 +106,10 @@ def evaluate_ultra_pro(
 ) -> QualityGateResult:
     """Evaluate hard gates before scores; missing evidence never counts as pass."""
     reasons: list[str] = []
+    if not assessment.asset_id.strip():
+        reasons.append("asset_id is required")
+    if assessment.profile_id != profile.profile_id:
+        reasons.append("assessment profile does not match the selected profile")
     by_dimension: dict[QualityDimension, DimensionEvidence] = {}
     for item in assessment.dimensions:
         if item.dimension in by_dimension:
