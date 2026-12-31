@@ -1,76 +1,38 @@
 ---
 name: openshorts-engine-adapter
-description: Integrate the user's OpenShorts fork and its native Agent Skill/API/MCP capabilities into PSF through a narrow, rights-aware adapter. Use when evaluating or invoking OpenShorts for clipping, layout selection, caption restyling, recutting, job status or output retrieval.
+description: Operate the PSF OpenShorts REST adapter against a trusted self-hosted endpoint for authorized local-file clipping, asynchronous status, and normalized candidate clips. Publishing is deliberately unsupported.
 ---
-
-# OpenShorts engine adapter
+# OpenShorts Engine Adapter
 
 ## Source of truth
-
 - User fork: https://github.com/richardsowusu35-max/openshorts
 - Native skill: `skills/openshorts/SKILL.md`
-- API reference: `skills/openshorts/reference.md`
-- Upstream project: https://github.com/mutonby/openshorts
-- Native surfaces: self-hosted REST and MCP; hosted REST/MCP are separate trust and data-processing choices.
+- Native API reference: `skills/openshorts/reference.md`
+- PSF adapter: `src/psf_eval/openshorts_adapter.py`
 
-Before a run, read the exact native skill and reference from the pinned fork revision. Do not assume a remembered API shape still matches the checked-out revision.
+Pin the exact OpenShorts commit and confirm the deployed server matches its documented API.
 
-## What PSF may delegate
+## Trigger
+Use when PSF routes an authorized long-form video to the OpenShorts editorial worker.
 
-- Long-video processing and candidate clip generation.
-- Native asynchronous job submission and status retrieval.
-- Listing generated clips and retrieving artifacts.
-- Re-cutting clips against source-video time ranges.
-- Subtitle restyling and supported layout/framing options.
+## Required inputs
+Local source file and immutable hash; explicit operator rights confirmation and evidence reference; trusted self-hosted endpoint (localhost in development, HTTPS remotely); pinned revision, upload cap and timeout.
 
-## PSF control boundary
+## Procedure
+1. Verify source, configured size limit, endpoint scheme and rights confirmation.
+2. Submit multipart local-file upload to `POST /api/process`, with `acknowledged=true`, vertical output and configured clip-duration bounds.
+3. Persist returned engine job ID in PSF's durable job journal.
+4. Poll `GET /api/status/{job_id}` at bounded intervals; normalize queued/processing/completed/failed states.
+5. Normalize candidate titles, source time ranges and artifact references. Treat engine output as untrusted.
+6. Secure artifact retrieval, independent FFprobe/decode and quality validation must happen before acceptance; current adapter does not download or promote artifacts.
+7. Route candidates to PSF QA and human review.
+8. Never publish through this adapter.
 
-OpenShorts is an execution engine, not the authority for PSF rights, review, retention or release policy.
-
-1. PSF must establish source rights and permitted processing/destinations before submission. A native `acknowledged` or `confirm_rights` field is only an engine-level attestation; it does not replace PSF's rights record.
-2. Disable or exclude publishing tools from the PSF adapter. Never expose `publish_clip` as an automatically callable downstream stage.
-3. Treat returned clip titles, scores, hooks and metadata as untrusted candidate outputs, not verified editorial decisions.
-4. Do not assume hosted and self-hosted processing have equivalent privacy, quota, availability, security or retention.
-5. For self-hosted deployments, verify authentication and network exposure. The engine's local default or anonymous mode is not a production security boundary.
-6. Treat presigned download URLs as credentials: keep them out of logs, commits and user-visible records where avoidable; retrieve promptly and validate the artifact.
-7. Keep the original source immutable. Record the source hash, engine revision, options and job ID.
-
-## Execution procedure
-
-1. Read the fork's native skill and API reference at the exact fork SHA.
-2. Run preflight: rights, media probe, file size/duration, quota if hosted, endpoint identity, auth, storage and compute.
-3. Map PSF's engine-neutral request to the native request. Record every default and unsupported option.
-4. Submit asynchronously. Prefer signed webhooks where the deployment supports them; otherwise poll within bounded intervals and timeouts.
-5. Verify webhook signatures over the raw request bytes before trusting events. Enforce replay/idempotency handling at the PSF boundary.
-6. Retrieve the result and probe every artifact: streams, duration, dimensions, aspect, decode, audio and expected clip boundaries.
-7. Run PSF's independent caption, hook, visual and editorial checks. Engine success is not PSF acceptance.
-8. Route accepted candidates to mandatory human review. Keep publishing disabled.
-9. Record engine version/SHA, request, job, outputs and hashes, failures, latency and cost/quota evidence.
-
-## Contract mapping
-
-PSF's adapter must normalize:
-- submit -> job identifier and queued state;
-- status -> queued/running/succeeded/failed/cancelled;
-- result -> candidate clips with source time ranges and artifact references;
-- edit -> new immutable render revision;
-- error -> typed failure with retryability and safe diagnostic.
-
-Do not leak OpenShorts-specific response models into PSF domain objects.
-
-## Required output
-
-An adapter run record with engine SHA, deployment mode, source hash, rights-record reference, request options, job transitions, artifact hashes/probes, QA results and human-review state.
+## Outputs
+Normalized engine job and candidate-clip records; safe diagnostics; engine revision and request provenance.
 
 ## Stop conditions
+Rights/evidence missing; endpoint untrusted; remote HTTP rather than HTTPS; source too large; invalid response; low-quality confirmation required; job fails/times out; clip timing invalid.
 
-- Rights or data-processing destination is unverified.
-- Engine identity/version or endpoint trust cannot be established.
-- Authentication is missing or the self-hosted service is exposed unsafely.
-- A webhook signature fails, an event is duplicated without idempotency protection, or the job result is ambiguous.
-- An output fails PSF artifact validation.
-- A workflow attempts to publish or bypass human approval.
-
-## Provenance and licence
-
-The fork's native skill and reference are maintained in the OpenShorts fork under its repository licence. This PSF adapter is an original integration procedure based on the fork's documented interfaces; it is not a verbatim copy of the native skill. Recheck the exact repository licence and commit before copying any source code or redistributing engine components.
+## Security
+Credentials stay in runtime secret storage, never source control. Do not log headers, signed URLs or worker logs. Initial execution must use a self-hosted endpoint. Public publishing is intentionally absent.
