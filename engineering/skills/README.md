@@ -158,3 +158,12 @@ Use psf_eval.growth_store.SQLiteGrowthStore to persist experiment hypotheses, ap
 ## First-party analytics ingestion
 
 Use first-party-analytics-ingestion and psf_eval.growth_csv.parse_metrics_csv for owner-authorized CSV exports. Require explicit mappings, preserve the export hash and row provenance, and keep blank cells missing. Persist normalized snapshots through psf_eval.growth_store.SQLiteGrowthStore. This parser is not a platform API connector.
+
+
+## Cross-platform research intelligence
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Agent Reach research intelligence](agent-reach-research-intelligence/SKILL.md) | Researching public audience conversations, creator examples, video transcripts, community discussions, GitHub sources and cross-platform trends | Source-linked research brief with completeness, freshness, access and confidence limitations |
+
+See [Agent Reach Source Adoption 001](../../docs/research/agent-reach-source-adoption-001.md) and [ADR-006](../../docs/architecture/ADR-006-agent-reach-research-connector.md). Agent Reach is a candidate read-only research connector, not a production media engine or publisher. Runtime installation and account access remain deferred.
