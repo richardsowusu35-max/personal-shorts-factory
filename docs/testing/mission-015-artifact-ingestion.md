@@ -1,6 +1,6 @@
 # Mission 015 — Secure OpenShorts Artifact Ingestion
 
-**Status:** Implemented; CI verification pending.
+**Status:** Implemented; FFmpeg-enabled CI verified.
 **Branch:** mission-001/integration-foundation
 
 ## Added
@@ -18,6 +18,10 @@
 - Runs independent full FFmpeg decode before atomic no-overwrite promotion.
 - Computes SHA-256 and records engine job, clip index, title and source time range in the returned artifact record.
 - Temporary partial files are cleaned after failure.
+
+## CI evidence
+- FFmpeg-enabled workflow #26 passed **125 tests** with FFmpeg 8.0.1 and FFprobe installed: https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52944905656.
+- This verifies the fixture-based artifact retrieval/validation tests, not a live OpenShorts server or actual AI-generated clip.
 
 ## Limits
 - No durable asset-registry persistence yet; caller must persist the returned artifact record.
