@@ -263,3 +263,8 @@ Mission 030 submits persisted batch tasks through the existing OpenShorts adapte
 - [Ultra Pro production skill](engineering/skills/ultra-pro-production/SKILL.md)
 
 Ultra Pro is a multidimensional, evidence-backed acceptance standard covering technical integrity, picture, audio, captions, editorial quality, brand compliance and accessibility. The new gate requires evidence for every dimension, independent full decode, source-fidelity confirmation, word-synchronized captions and human review. Blocker defects fail; major defects or missing evidence require review. A high score cannot compensate for a failed dimension. These are contracts and tests, not a claim that PSF already has a complete finishing renderer or perceptual QA engine.
+
+
+## Mission 037 — Defect-driven finishing graph planner
+
+Added `psf_eval.finishing_graph` to translate confirmed, evidence-backed source defects into a minimal ordered finishing graph. It requires exact source hash and rights-record continuity, a target profile, matching registered capabilities at contract-passed/quality-passed/approved evidence state, and records selected/bypassed/rejected operations, dependencies, input/output asset IDs, parameter digests and a deterministic graph digest. The planner does not execute media workers or claim quality improvement. See [ADR-009](docs/architecture/ADR-009-finishing-graph-planner.md), [planner](src/psf_eval/finishing_graph.py), [tests](tests/test_finishing_graph.py) and [skill](engineering/skills/finishing-graph-planning/SKILL.md).
