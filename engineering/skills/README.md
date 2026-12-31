@@ -209,3 +209,12 @@ The psf_eval.ultra_pro module defines versioned production profile and quality-g
 | [Finishing graph planning](finishing-graph-planning/SKILL.md) | Translating source diagnostics into a finishing sequence | Ordered graph or blockers, selected/bypassed/rejected operations, capability evidence and provenance |
 
 Use with source-visual-diagnostics, visual-quality-orchestration and ultra-pro-production. The planner is policy/contract logic only; workers and independent output QA remain separate.
+
+
+## System-level delivery
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Ultimate system delivery](ultimate-system-delivery/SKILL.md) | Coordinating architecture, milestones, integration and system acceptance | Dependency-aware mission plan, verified implementation, CI evidence and explicit remaining blockers |
+
+Canonical target: [PSF Ultimate System Architecture 001](../../docs/architecture/PSF-ULTIMATE-SYSTEM-ARCHITECTURE-001.md). This is a target architecture, not a claim that the full platform is already operational.
