@@ -156,3 +156,10 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Require technical, factual, brand, accessibility and human review of the rendered clip before approval.
 - Campaign approval is not publication authorization. Keep public publishing disabled unless a separate authorized distribution gate passes.
 - See ADR-007 for campaign orchestration and mission sequence.
+
+
+- Use `psf_eval.campaign_workspace.SQLiteCampaignWorkspace` to join campaign briefs, rights-matched registered source assets, durable job IDs, timecoded clip candidates and human review outcomes.
+- Campaign workspace and asset/job repositories must share the same SQLite database in the local pilot. Do not create shadow copies of asset or job records.
+- Require registered source media and matching rights record IDs before campaign creation; clip ranges must fit the independently probed source duration.
+- Preserve reviewer identity and review notes. Campaign approval requires every clip to be approved; internal delivery authorization requires an explicit authorization reference. This is not social-platform publishing authorization.
+- Campaign manifest must preserve source hashes, job snapshots, clip metadata, state and audit events. Never store credentials, cookies or private platform tokens in campaign records.
