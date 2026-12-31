@@ -29,6 +29,12 @@ class MediaProfile:
     audio_sample_rate: int | None = None
     duration_seconds: float | None = None
     variable_frame_rate: bool = False
+    time_base: str | None = None
+    sample_aspect_ratio: str | None = None
+    display_aspect_ratio: str | None = None
+    rotation_degrees: int | None = None
+    chroma_location: str | None = None
+    channel_layout: str | None = None
 
     @property
     def frame_rate(self) -> float:
