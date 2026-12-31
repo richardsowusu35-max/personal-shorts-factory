@@ -127,3 +127,8 @@ The live workflow is informed by SVT Encore's queue/worker/progress design, Clip
 Use `psf_eval.runtime_contracts` for the engine-neutral job lifecycle, ordered event envelope, measured progress validation, secret-safe metadata and legal state transitions. These are pure domain contracts; durable storage, event broker, scheduler and dashboard are later implementation missions.
 
 See [ADR-004: Complete Production Architecture](../../docs/architecture/ADR-004-complete-production-architecture.md) and [Build Roadmap 001](../../docs/architecture/BUILD-ROADMAP-001.md).
+
+
+## Real execution workers
+
+The initial bounded FFmpeg transcode worker is in `psf_eval.ffmpeg_worker`. It writes a unique partial candidate, streams measured progress, supports cancellation and timeouts, independently probes and fully decodes output, verifies source hash stability and atomically promotes validated output. Use only after the dedicated FFmpeg-enabled integration workflow passes.
