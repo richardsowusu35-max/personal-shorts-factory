@@ -85,7 +85,7 @@ def test_post_platform_and_format_must_match_experiment(tmp_path):
     store.set_experiment_status("exp-1","ready")
     store.set_experiment_status("exp-1","running")
     invalid=GrowthPostRecord("post-1","exp-1","v1",GrowthPlatform.TIKTOK,
-        "acct",None,NOW,"talking-head-30s",MEDIA_HASH,"published",NOW)
+        "acct","yt-post-invalid",NOW,"talking-head-30s",MEDIA_HASH,"published",NOW)
     with pytest.raises(GrowthStoreError,match="platform and format"):
         store.record_post(invalid)
 
