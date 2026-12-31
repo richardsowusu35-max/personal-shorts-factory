@@ -176,3 +176,8 @@ See [Agent Reach Source Adoption 001](../../docs/research/agent-reach-source-ado
 | [Campaign clipping operations](campaign-clipping-operations/SKILL.md) | Turning authorized campaign footage into reviewed, platform-specific short-form deliverables | Versioned campaign brief, rights/source manifest, timecoded candidates, hook variants, render matrix, QA/approval records and delivery manifest |
 
 The campaign layer coordinates research, asset registry, editorial clipping, hook experiments, platform profiles, quality review and growth analytics. It does not replace specialist engines. See [ADR-007](../../docs/architecture/ADR-007-campaign-clipping-and-delivery.md).
+
+
+### Persistent campaign workspace
+
+Use `psf_eval.campaign_workspace.SQLiteCampaignWorkspace` to persist campaign briefs and join them to registered source assets and durable jobs. Create the campaign only after assets have been registered and their rights references match. Attach jobs only after the job journal confirms they exist. Add clips only with source duration, source timecodes, selected platforms, hook layers and context/fidelity gates. Record human review outcome and notes. Export `get_manifest(campaign_id)` for a source-linked campaign snapshot. Campaign state changes are gated; delivery authorization requires an explicit operator reference and does not itself publish. SQLite is single-node pilot storage.
