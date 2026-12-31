@@ -181,3 +181,8 @@ The campaign layer coordinates research, asset registry, editorial clipping, hoo
 ### Persistent campaign workspace
 
 Use `psf_eval.campaign_workspace.SQLiteCampaignWorkspace` to persist campaign briefs and join them to registered source assets and durable jobs. Create the campaign only after assets have been registered and their rights references match. Attach jobs only after the job journal confirms they exist. Add clips only with source duration, source timecodes, selected platforms, hook layers and context/fidelity gates. Record human review outcome and notes. Export `get_manifest(campaign_id)` for a source-linked campaign snapshot. Campaign state changes are gated; delivery authorization requires an explicit operator reference and does not itself publish. SQLite is single-node pilot storage.
+
+
+### Campaign batch planning
+
+Use `psf_eval.campaign_batch.CampaignBatchPlanner` after a campaign reaches `ready`. It verifies source files against registered hashes and builds a restart-safe task per source. The task bounds target clip count and duration for OpenShorts. Planning does not submit or execute the engine; use the next execution adapter mission only after the plan and rights are reviewed.
