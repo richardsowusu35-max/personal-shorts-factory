@@ -109,3 +109,8 @@ No candidate is production-approved until it has an exact revision/licence inven
 - https://github.com/FFmpeg/FFmpeg
 
 Links are research starting points; they do not establish current compatibility, full dependency licensing or adoption.
+
+
+## Initial contract implementation
+
+The initial metadata contracts are implemented in `src/psf_eval/media_contracts.py` and tested in `tests/test_media_contracts.py`. They validate asset hashes/probes/rights references, capability evidence status, declared output lineage, explicit stage dependencies, dependency cycles, run/output state and human review for passing quality assessments. The contracts do not yet execute media processing or persist a registry.
