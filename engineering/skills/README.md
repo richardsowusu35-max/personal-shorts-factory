@@ -167,3 +167,12 @@ Use first-party-analytics-ingestion and psf_eval.growth_csv.parse_metrics_csv fo
 | [Agent Reach research intelligence](agent-reach-research-intelligence/SKILL.md) | Researching public audience conversations, creator examples, video transcripts, community discussions, GitHub sources and cross-platform trends | Source-linked research brief with completeness, freshness, access and confidence limitations |
 
 See [Agent Reach Source Adoption 001](../../docs/research/agent-reach-source-adoption-001.md) and [ADR-006](../../docs/architecture/ADR-006-agent-reach-research-connector.md). Agent Reach is a candidate read-only research connector, not a production media engine or publisher. Runtime installation and account access remain deferred.
+
+
+## Campaign operations
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Campaign clipping operations](campaign-clipping-operations/SKILL.md) | Turning authorized campaign footage into reviewed, platform-specific short-form deliverables | Versioned campaign brief, rights/source manifest, timecoded candidates, hook variants, render matrix, QA/approval records and delivery manifest |
+
+The campaign layer coordinates research, asset registry, editorial clipping, hook experiments, platform profiles, quality review and growth analytics. It does not replace specialist engines. See [ADR-007](../../docs/architecture/ADR-007-campaign-clipping-and-delivery.md).
