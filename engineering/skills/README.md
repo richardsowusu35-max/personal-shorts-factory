@@ -91,3 +91,13 @@ Research recommends; implementation changes code; independent review challenges 
 
 See [ADR-002: Unified Media Capability Architecture](../../docs/architecture/ADR-002-unified-media-capability-architecture.md) and [Media Capability Registry 001](../../docs/integration/media-capability-registry-001.md). Candidate tools are not approved dependencies until their exact versions, licences, adapters, output quality and resource behavior pass the adoption gates.
 \n\n## Asset and processing graph contracts\n\nUse the versioned media contracts in `src/psf_eval/media_contracts.py` when registering sources/derived assets, describing engine capabilities, planning stage dependencies, recording execution, or evaluating quality. The plan validator rejects unverified capabilities, rights-record mismatches, missing assets, unknown dependencies and dependency cycles. A downstream stage must explicitly depend on the stage that produces each consumed output asset.\n
+## External skill-library adaptations
+
+| Skill | Activate when | Source inspiration |
+|---|---|---|
+| [Skill source adoption](skill-source-adoption/SKILL.md) | Evaluating and adapting an external skill or command library | Superpowers, ECC, Matt Pocock and Agent Skills format |
+| [Media command library](media-command-library/SKILL.md) | Running FFprobe/FFmpeg or media CLI wrappers safely | timelapsetech/mediaskills |
+| [Reference film analysis](reference-film-analysis/SKILL.md) | Learning editorial grammar from an authorized reference film | gitethanwoo/video-editing |
+| [B-roll provenance](broll-provenance/SKILL.md) | Sourcing and placing evidence-led cutaways | gitethanwoo/video-editing |
+
+See [External Skill Library Intake 001](../../docs/research/external-skill-library-intake-001.md) for inspected sources, revision/blob identifiers, adaptations and limits.
