@@ -130,3 +130,20 @@ Implemented `src/psf_eval/campaign_workspace.py` and integration tests. The work
 - **M031:** review workspace — media preview, notes, revisions, approval, accessibility and brand/factual checks.
 - **M032:** campaign analytics — ingest owner-authorized platform exports, connect post receipts, and produce cohort-aware campaign reports.
 - **M033:** authorized delivery — separate opt-in publishing adapters, official scopes, idempotency, receipts and operator release. No publishing before explicit authorization and platform-policy verification.
+
+
+
+## Mission 029 — persistent campaign batch planner
+
+Added `src/psf_eval/campaign_batch.py` and tests. The planner creates a durable, idempotent batch plan with one task per registered campaign source. It re-verifies actual file size and SHA-256 against the asset registry, checks campaign readiness and rights-reference continuity, validates probed duration and enforces bounded OpenShorts clip count/duration parameters. Each task contains the local source reference, verified hash, rights record and engine request bounds. No engine submission occurs yet. Unit CI passed 180 tests with 7 FFmpeg-dependent skips; the latest FFmpeg-enabled workflow is pending.
+
+### Updated campaign execution sequence
+
+- **M027:** campaign contracts — implemented and CI-verified.
+- **M028:** persistent campaign workspace, asset/job links, review audit and campaign manifest — implemented; 169 unit tests and 176 FFmpeg-enabled tests passed at the workspace verification checkpoint.
+- **M029:** persistent campaign batch planner — implemented; 180 unit tests passed, 7 skipped; latest FFmpeg-enabled verification pending.
+- **M030:** controlled OpenShorts batch submission, durable local job records, status polling and candidate normalization.
+- **M031:** per-platform render matrix and verified export manifests.
+- **M032:** rendered-artifact review interface and factual/brand/accessibility QA.
+- **M033:** first-party campaign analytics and cohort-aware reporting.
+- **M034:** separately authorized distribution adapters; public publishing remains disabled until all authorization and quality gates pass.
