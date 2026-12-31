@@ -163,3 +163,21 @@ Verification: unit CI passed 187 tests (7 FFmpeg-dependent skips); FFmpeg-enable
 - **M033:** rendered-clip review workspace and factual/brand/accessibility QA.
 - **M034:** first-party campaign analytics and cohort-aware reporting.
 - **M035:** separately authorized distribution adapters; no automatic public publishing before platform policy, account scopes, receipts, rights and human release are verified.
+
+
+## Mission 036 — Ultra Pro production and finishing standard
+
+Added src/psf_eval/ultra_pro.py, acceptance tests, ADR-008 and the ultra-pro-production skill. The contracts cover seven dimensions (technical, visual, audio, captions, editorial, brand and accessibility), evidence references, verification states, defect severity, source-fidelity confirmation, full-decode verification, word-sync verification and human reviewer identity. Profiles validate dimensions, frame-rate bounds and score thresholds. A blocker is a hard failure; major defects, missing dimensions/evidence and threshold failures require review. Scores cannot compensate for missing or failed hard gates.
+
+**Scope limitation:** this mission establishes the acceptance contract only. It does not render picture/audio/captions, connect a finishing engine, measure perceptual quality automatically, implement a review UI or establish broadcast/streaming certification. Real media pilot evidence is still required.
+
+### Ultra Pro implementation sequence
+
+- **M036:** production profile and quality-gate contracts — implemented; CI verification pending.
+- **M037:** finishing graph planner with stage inputs/outputs, tool/model versions, parameter digests, hashes and rollback.
+- **M038:** audio, caption and picture finishing workers selected by defect-driven benchmarks.
+- **M039:** independent QA report, frame/timecode defect annotations and human review interface.
+- **M040:** matched-source benchmark and professional review pilot across dialogue, motion, text, faces, low light and mixed-quality footage.
+- **M041:** private campaign export acceptance; only outputs passing the versioned Ultra Pro profile may be labelled Ultra Pro.
+
+M036 is an additional quality-control workstream. It does not mark the earlier live-engine, artifact-recovery, render-matrix or review milestones complete.
