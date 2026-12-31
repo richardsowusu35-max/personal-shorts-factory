@@ -120,3 +120,14 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Multi-platform packaging: load platform-native-distribution; separate platform post records and metrics, preserve a clean master, verify account/API authorization and require human approval.
 - Growth measurement: use `psf_eval.growth_intelligence`; hook scores are editorial rubrics, not virality probabilities. Never combine platform baselines or rank creators by raw views alone.
 - External audience-data providers: no paid API, account, scraper or credentials without an explicit approved decision. Prefer official APIs and first-party exports; do not bypass platform access controls.
+
+
+## Audience growth and platform experiments
+
+- Use audience-growth-intelligence for audience demand, dated trend evidence, account-specific outlier research and comment themes.
+- Use hook-intelligence and hook-experiment-engineering for source-faithful three-layer hooks, payoff gates and control/treatment design.
+- Use platform-native-distribution for per-platform media/metadata adaptation and release checks.
+- Persist hypotheses, human-approved variants, post records and source-linked analytics snapshots with psf_eval.growth_store.
+- Never compare raw views across different accounts/platforms/formats as if they were equivalent. Missing metrics are unknown, not zero. Keep snapshots append-only.
+- Publishing remains disabled by default. Do not connect unofficial scraping, browser login automation, cookies or platform accounts without a separate approved integration mission.
+- See ADR-005 for the growth intelligence and distribution architecture.
