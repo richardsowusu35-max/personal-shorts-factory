@@ -11,7 +11,7 @@
 | 010 | FFprobe source inspector | Real generated fixture inspected by CI; malformed inputs fail safely |
 | 011 | FFmpeg execution worker | Real transcode, progress parsing, cancellation/timeout, output probe + full decode, immutable source | **Implemented; FFmpeg-enabled CI passed 89 tests** |
 | 012 | Durable job/event runtime | Persisted state machine, ordered events, idempotency, restart recovery tests | **Local SQLite pilot implemented; 97-test FFmpeg-enabled CI passed. PostgreSQL/broker/scheduler remain.** |
-| 013 | Local private vertical slice | Authorized source -> inspect -> transcode -> artifact manifest -> private preview | **Implemented; CI verification pending** |
+| 013 | Local private vertical slice | Authorized source -> inspect -> transcode -> artifact manifest -> private preview | **Implemented and verified; 100 FFmpeg-enabled tests passed** |
 | 014 | Primary editorial adapter (OpenShorts) | Async submit/poll/cancel, candidate normalization, rights gate, fixture end-to-end |
 | 015 | Transcription + highlight evaluation | Word timing, transcript provenance, human-labelled benchmark and selection quality |
 | 016 | Reframe/caption production | Vertical crop, speaker tracking, captions, timing and readable-output QA |
