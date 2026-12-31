@@ -48,7 +48,10 @@ def test_capability_requires_declared_interfaces_and_provenance():
 
 
 def test_plan_accepts_verified_capability_and_registered_source():
-    current = plan([ProcessingStage("clip", "cap-edit", ("source",), output_asset_ids=("clip-output",)),\n                    ProcessingStage("master", "cap-edit", ("clip-output",), depends_on=("clip",), output_asset_ids=("master-output",))])\n    assert validate_processing_plan(current, assets={"source": asset()},\n                                    capabilities={"cap-edit": capability()}) == []
+    current = plan([ProcessingStage("clip", "cap-edit", ("source",), output_asset_ids=("clip-output",)),
+                    ProcessingStage("master", "cap-edit", ("clip-output",), depends_on=("clip",), output_asset_ids=("master-output",))])
+    assert validate_processing_plan(current, assets={"source": asset()},
+                                    capabilities={"cap-edit": capability()}) == []
 
 
 def test_plan_rejects_unverified_capability_and_rights_mismatch():
@@ -74,7 +77,15 @@ def test_plan_detects_unknown_stage_dependencies_and_cycles():
                                       capabilities={"cap-edit": capability()})
     assert any("cycle" in e for e in errors)
     assert any("unknown dependency" in e for e in errors)
-    assert any("unknown capability" in e for e in errors)\n\n\ndef test_plan_requires_dependency_for_consumed_stage_output():\n    stages = [ProcessingStage("clip", "cap-edit", ("source",), output_asset_ids=("clip-output",)),\n              ProcessingStage("master", "cap-edit", ("clip-output",))]\n    errors = validate_processing_plan(plan(stages), assets={"source": asset()},\n                                      capabilities={"cap-edit": capability()})\n    assert any("must be an explicit dependency" in e for e in errors)
+    assert any("unknown capability" in e for e in errors)
+
+
+def test_plan_requires_dependency_for_consumed_stage_output():
+    stages = [ProcessingStage("clip", "cap-edit", ("source",), output_asset_ids=("clip-output",)),
+              ProcessingStage("master", "cap-edit", ("clip-output",))]
+    errors = validate_processing_plan(plan(stages), assets={"source": asset()},
+                                      capabilities={"cap-edit": capability()})
+    assert any("must be an explicit dependency" in e for e in errors)
 
 
 def test_run_success_requires_output_and_must_belong_to_plan():
