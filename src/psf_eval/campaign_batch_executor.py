@@ -132,6 +132,8 @@ class CampaignBatchExecutor:
         if CampaignState(manifest["campaign"]["state"]) != CampaignState.PROCESSING:
             raise CampaignBatchExecutionError("campaign must be in processing state before engine submission")
         brief = self.workspace.get_campaign(plan.campaign_id)
+        if rights_evidence_ref != brief.rights_record_id:
+            raise CampaignBatchExecutionError("rights evidence reference must match the campaign rights record")
         results: list[BatchTaskSubmission] = []
         for task in plan.tasks:
             existing = self._task_status(task.task_id)
@@ -143,10 +145,10 @@ class CampaignBatchExecutor:
                     existing["engine_job_id"], "submitted",
                 ))
                 continue
-            if existing["status"] == "failed":
+            if existing["status"] in {"failed", "submitted-unverified"}:
                 results.append(BatchTaskSubmission(
                     task.task_id, task.source_asset_id, existing["local_job_id"],
-                    existing["engine_job_id"], "failed", existing["diagnostic"],
+                    existing["engine_job_id"], existing["status"], existing["diagnostic"],
                 ))
                 continue
             if existing["status"] != "planned":
@@ -174,8 +176,9 @@ class CampaignBatchExecutor:
                 self.workspace.job_store, snapshot, JobLifecycle.VALIDATING,
                 JobEventType.JOB_VALIDATING, message="Campaign source and rights preflight passed",
             )
+            engine_job: OpenShortsJob | None = None
             try:
-                engine_job: OpenShortsJob = self.adapter.submit_file(
+                engine_job = self.adapter.submit_file(
                     path, rights_confirmed=True, rights_evidence_ref=rights_evidence_ref,
                     target_clips=task.target_clips,
                     clip_min_seconds=task.clip_min_seconds,
@@ -213,7 +216,11 @@ class CampaignBatchExecutor:
             except Exception as exc:
                 current = self.workspace.job_store.get_snapshot(local_job_id)
                 diagnostic = f"{type(exc).__name__}: {str(exc)}"[:500]
-                if current and current.lifecycle in {JobLifecycle.CREATED, JobLifecycle.VALIDATING}:
+                # If the remote accepted the request but returned an unrecognized state,
+                # preserve its ID and stop retries until an operator reconciles it.
+                remote_id = engine_job.job_id if engine_job is not None else None
+                remote_unknown = engine_job is not None
+                if current and current.lifecycle in {JobLifecycle.CREATED, JobLifecycle.VALIDATING} and not remote_unknown:
                     try:
                         self._append_job_event(
                             self.workspace.job_store, current, JobLifecycle.FAILED,
@@ -221,11 +228,13 @@ class CampaignBatchExecutor:
                         )
                     except Exception:
                         diagnostic = "submission failed and local job failure state could not be persisted"
-                self._update_task(task.task_id, status="failed",
-                    local_job_id=local_job_id, diagnostic=diagnostic)
+                status = "submitted-unverified" if remote_unknown else "failed"
+                self._update_task(task.task_id, status=status,
+                    local_job_id=local_job_id, engine_job_id=remote_id,
+                    diagnostic=diagnostic, submitted_at=_now() if remote_unknown else None)
                 results.append(BatchTaskSubmission(
-                    task.task_id, task.source_asset_id, local_job_id, None,
-                    "failed", diagnostic,
+                    task.task_id, task.source_asset_id, local_job_id, remote_id,
+                    status, diagnostic,
                 ))
         return tuple(results)
 
