@@ -164,4 +164,4 @@ Connects the file-backed SQLite job/event store to the bounded FFmpeg worker: de
 - [Adapter contract tests](tests/test_openshorts_adapter.py)
 - [Mission 014 report](docs/testing/mission-014-openshorts-adapter.md)
 
-The adapter submits rights-confirmed local files to a trusted self-hosted OpenShorts endpoint, polls asynchronous job state and normalizes candidate clip metadata. It deliberately exposes no publishing method and does not yet retrieve or accept output artifacts. Adapter contract tests and live engine execution are separate acceptance gates.
+The adapter submits rights-confirmed local files to a trusted self-hosted OpenShorts endpoint, polls asynchronous job state and normalizes candidate clip metadata. It deliberately exposes no publishing method and does not yet retrieve or accept output artifacts. Mocked adapter contract tests passed in CI #18 (107 tests); live engine execution and output-quality validation remain outstanding.
