@@ -163,3 +163,10 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Require registered source media and matching rights record IDs before campaign creation; clip ranges must fit the independently probed source duration.
 - Preserve reviewer identity and review notes. Campaign approval requires every clip to be approved; internal delivery authorization requires an explicit authorization reference. This is not social-platform publishing authorization.
 - Campaign manifest must preserve source hashes, job snapshots, clip metadata, state and audit events. Never store credentials, cookies or private platform tokens in campaign records.
+
+
+- Use `CampaignBatchPlanner` to create a persistent, source-hash-verified plan; use `CampaignBatchExecutor` only when the campaign is in processing.
+- Batch submission requires explicit operator rights confirmation and the exact campaign rights-record reference. Recheck source hashes before upload.
+- Persist a local job for each accepted engine job and attach it to the campaign. Do not blindly retry submitted or submitted-unverified tasks.
+- Campaign manifests may expose source hashes and engine IDs but must not expose local filesystem source paths, credentials or cookies.
+- Fake adapter CI is not proof of live OpenShorts execution. Keep polling, artifact retrieval, candidate normalization and rendered output QA as separate gates.
