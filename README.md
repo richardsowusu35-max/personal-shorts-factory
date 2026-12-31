@@ -1,0 +1,55 @@
+# Personal Shorts Factory
+
+A staged, evidence-led control and orchestration layer for turning **authorized** long-form video into reviewed short-form exports and, later, approved platform publications.
+
+This repository is not a video-processing engine. It coordinates experiments and integrations with existing engines rather than copying or rewriting them.
+
+## Mission 001: prove one reliable clip pipeline
+
+**Initial acceptance target**
+- One source video that the operator owns or is explicitly authorized to edit.
+- A five-clip candidate set.
+- Each accepted clip is a playable MP4 with intentional 9:16 framing, readable captions, intelligible audio, and preserved context.
+- Human review before any public publication.
+- A recorded result for each experiment, including failures.
+
+## Current engineering decisions
+
+- **Primary engine candidate:** [OpenShorts](https://github.com/mutonby/openshorts), subject to deployment and compatibility tests.
+- **Reliability-pattern reference:** [ClippyMe](https://github.com/fralapo/clippyme). Evaluate recovery, job state, quality checks, and publishing safeguards selectively; do not merge the whole application.
+- **Algorithm benchmark:** [AI-Youtube-Shorts-Generator](https://github.com/richardsowusu35-max/AI-Youtube-Shorts-Generator). Use for comparative research, not as the production engine.
+- **This repository:** orchestration, configuration examples, rights records, acceptance tests, experiment results, and adapters.
+
+These are engineering hypotheses, not proof that an end-to-end workflow currently runs.
+
+## Safety and operating rules
+
+1. Process only source media the operator owns or has documented permission to edit and publish.
+2. Keep API keys, OAuth tokens, cookies, private source media, generated private media, and personal account data out of Git.
+3. Use environment variables or a secret manager for credentials. Commit only redacted examples.
+4. Require human approval of every clip before public posting.
+5. Start with local/private/unlisted test outputs. Do not enable unattended public publishing until platform authorization, account eligibility, rights, and quality gates have been verified.
+6. Treat Colab as a temporary experiment environment, not an always-on scheduler.
+7. Check licenses for the full dependency tree before commercial use.
+
+## Planned experiments
+
+| ID | Experiment | Evidence to record |
+|---|---|---|
+| E01 | Transcription | Word accuracy, timestamps, language, failure cases |
+| E02 | Moment selection | Human-rated relevance, context completeness, ranking quality |
+| E03 | Reframing | Face/speaker tracking, composition, crop failures |
+| E04 | Editorial quality | Caption readability, cut quality, audio, context, MP4 playback |
+| E05 | Publishing | Authorization, upload result, metadata, retries, duplicate prevention |
+
+## Repository map
+
+- `docs/architecture/`: architecture decisions and integration boundaries.
+- `docs/operations/`: rights, privacy, and publishing controls.
+- `docs/testing/`: experiments and acceptance criteria.
+- `config/`: safe example configuration only.
+- `notebooks/`: temporary cloud-notebook instructions and experiments.
+
+## Status
+
+**Not production-ready.** No successful end-to-end run has been established. The next milestone is to validate the processing path on one authorized sample before implementing publishing automation.
