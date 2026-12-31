@@ -90,14 +90,28 @@ class CampaignBatchExecutor:
                      local_job_id: str | None = None,
                      engine_job_id: str | None = None,
                      diagnostic: str | None = None,
-                     submitted_at: str | None = None) -> None:
+                     submitted_at: str | None = None,
+                     actor_id: str | None = None) -> None:
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT plan.campaign_id FROM campaign_batch_tasks task "
+                "JOIN campaign_batch_plans plan ON plan.plan_id=task.plan_id WHERE task.task_id=?",
+                (task_id,)
+            ).fetchone()
+            if row is None:
+                db.rollback()
+                raise CampaignBatchExecutionError("unknown campaign batch task")
             db.execute(
                 """UPDATE campaign_batch_tasks SET status=?,local_job_id=?,engine_job_id=?,
                    diagnostic=?,submitted_at=? WHERE task_id=?""",
                 (status, local_job_id, engine_job_id, diagnostic, submitted_at, task_id),
             )
+            self.workspace._append_event(db, row["campaign_id"], "campaign_batch_task_updated",
+                occurred_at=submitted_at or _now(), actor_id=actor_id,
+                payload={"task_id": task_id, "status": status,
+                         "local_job_id": local_job_id, "engine_job_id": engine_job_id,
+                         "diagnostic": diagnostic})
             db.commit()
 
     @staticmethod
@@ -208,7 +222,7 @@ class CampaignBatchExecutor:
                 submitted_at = _now()
                 self._update_task(task.task_id, status="submitted",
                     local_job_id=local_job_id, engine_job_id=engine_job.job_id,
-                    submitted_at=submitted_at)
+                    submitted_at=submitted_at, actor_id=actor_id)
                 results.append(BatchTaskSubmission(
                     task.task_id, task.source_asset_id, local_job_id,
                     engine_job.job_id, "submitted",
@@ -231,7 +245,8 @@ class CampaignBatchExecutor:
                 status = "submitted-unverified" if remote_unknown else "failed"
                 self._update_task(task.task_id, status=status,
                     local_job_id=local_job_id, engine_job_id=remote_id,
-                    diagnostic=diagnostic, submitted_at=_now() if remote_unknown else None)
+                    diagnostic=diagnostic, submitted_at=_now() if remote_unknown else None,
+                    actor_id=actor_id)
                 results.append(BatchTaskSubmission(
                     task.task_id, task.source_asset_id, local_job_id, remote_id,
                     status, diagnostic,
