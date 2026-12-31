@@ -121,6 +121,7 @@ class SQLiteCampaignWorkspace:
                 clip_json TEXT NOT NULL,
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
+                review_notes TEXT NOT NULL DEFAULT '',
                 PRIMARY KEY(campaign_id, clip_id),
                 FOREIGN KEY(campaign_id, source_asset_id)
                     REFERENCES campaign_sources(campaign_id, asset_id)
@@ -136,6 +137,9 @@ class SQLiteCampaignWorkspace:
                 UNIQUE(campaign_id, sequence)
             );
             """)
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(campaign_clips)")}
+            if "review_notes" not in columns:
+                db.execute("ALTER TABLE campaign_clips ADD COLUMN review_notes TEXT NOT NULL DEFAULT ''")
 
     def create_campaign(self, brief: CampaignBrief, *, created_at: str | None = None) -> bool:
         created_at = created_at or _now()
@@ -295,13 +299,79 @@ class SQLiteCampaignWorkspace:
                 if errors:
                     raise CampaignWorkspaceError("; ".join(errors))
                 db.execute(
-                    """UPDATE campaign_clips SET state=?,clip_json=?,updated_at=?
+                    """UPDATE campaign_clips SET state=?,clip_json=?,updated_at=?,review_notes=?
                     WHERE campaign_id=? AND clip_id=?""",
                     (outcome.value, json.dumps(_json_value(reviewed), sort_keys=True, separators=(",", ":")),
-                     reviewed_at, campaign_id, clip_id),
+                     reviewed_at, notes, campaign_id, clip_id),
                 )
                 db.commit()
                 return reviewed
+            except Exception:
+                db.rollback()
+                raise
+
+    def transition_campaign(self, campaign_id: str, following: CampaignState, *,
+                            actor_id: str, authorization_ref: str | None = None,
+                            occurred_at: str | None = None) -> CampaignState:
+        if not isinstance(actor_id, str) or not actor_id.strip():
+            raise CampaignWorkspaceError("actor_id is required for campaign state changes")
+        occurred_at = occurred_at or _now()
+        allowed = {
+            CampaignState.DRAFT: {CampaignState.READY, CampaignState.BLOCKED},
+            CampaignState.READY: {CampaignState.PROCESSING, CampaignState.BLOCKED},
+            CampaignState.PROCESSING: {CampaignState.REVIEW_REQUIRED, CampaignState.BLOCKED},
+            CampaignState.REVIEW_REQUIRED: {CampaignState.APPROVED, CampaignState.BLOCKED},
+            CampaignState.APPROVED: {CampaignState.DELIVERY_AUTHORIZED, CampaignState.BLOCKED},
+            CampaignState.DELIVERY_AUTHORIZED: {CampaignState.COMPLETED, CampaignState.BLOCKED},
+            CampaignState.COMPLETED: set(),
+            CampaignState.BLOCKED: set(),
+        }
+        with self._connect() as db:
+            try:
+                db.execute("BEGIN IMMEDIATE")
+                row = db.execute("SELECT * FROM campaigns WHERE campaign_id=?",
+                                 (campaign_id,)).fetchone()
+                if row is None:
+                    raise CampaignWorkspaceError("unknown campaign")
+                current = CampaignState(row["state"])
+                if following not in allowed[current]:
+                    raise CampaignWorkspaceError(
+                        f"invalid campaign transition: {current.value} -> {following.value}"
+                    )
+                if following == CampaignState.APPROVED:
+                    clips = db.execute(
+                        "SELECT COUNT(*) AS total, SUM(CASE WHEN state='approved' THEN 1 ELSE 0 END) AS approved "
+                        "FROM campaign_clips WHERE campaign_id=?", (campaign_id,)
+                    ).fetchone()
+                    if clips["total"] == 0 or clips["approved"] != clips["total"]:
+                        raise CampaignWorkspaceError("every campaign clip must be human-approved first")
+                if following == CampaignState.DELIVERY_AUTHORIZED:
+                    if current != CampaignState.APPROVED or not (
+                        isinstance(authorization_ref, str) and authorization_ref.strip()
+                    ):
+                        raise CampaignWorkspaceError("explicit delivery authorization reference is required")
+                revision = row["revision"] + 1
+                sequence = db.execute(
+                    "SELECT COALESCE(MAX(sequence),0)+1 AS next FROM campaign_events WHERE campaign_id=?",
+                    (campaign_id,)
+                ).fetchone()["next"]
+                payload = {"from": current.value, "to": following.value,
+                           "authorization_ref": authorization_ref if following == CampaignState.DELIVERY_AUTHORIZED else None,
+                           "revision": revision}
+                db.execute(
+                    "UPDATE campaigns SET state=?,revision=?,updated_at=? WHERE campaign_id=?",
+                    (following.value, revision, occurred_at, campaign_id),
+                )
+                db.execute(
+                    """INSERT INTO campaign_events
+                    (event_id,campaign_id,sequence,event_type,occurred_at,actor_id,payload_json)
+                    VALUES (?,?,?,?,?,?,?)""",
+                    (f"{campaign_id}:state:{sequence}", campaign_id, sequence,
+                     "campaign_state_changed", occurred_at, actor_id,
+                     json.dumps(payload, sort_keys=True, separators=(",", ":"))),
+                )
+                db.commit()
+                return following
             except Exception:
                 db.rollback()
                 raise
@@ -340,7 +410,7 @@ class SQLiteCampaignWorkspace:
                    WHERE cj.campaign_id=? ORDER BY cj.created_at,j.job_id""", (campaign_id,)
             ).fetchall()
             clips = db.execute(
-                """SELECT clip_id,state,clip_json,created_at,updated_at
+                """SELECT clip_id,state,clip_json,created_at,updated_at,review_notes
                    FROM campaign_clips WHERE campaign_id=? ORDER BY created_at,clip_id""",
                 (campaign_id,),
             ).fetchall()
@@ -361,7 +431,7 @@ class SQLiteCampaignWorkspace:
             "clips": [
                 {"clip_id": row["clip_id"], "state": row["state"],
                  "clip": json.loads(row["clip_json"]), "created_at": row["created_at"],
-                 "updated_at": row["updated_at"]} for row in clips
+                 "updated_at": row["updated_at"], "review_notes": row["review_notes"]} for row in clips
             ],
             "events": [
                 {"sequence": row["sequence"], "event_type": row["event_type"],
