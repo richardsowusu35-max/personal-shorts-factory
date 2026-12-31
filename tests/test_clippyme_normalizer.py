@@ -7,11 +7,20 @@ from psf_eval.engine_contracts import JobState
 
 
 def test_status_mapping_preserves_paused_and_stopped_states():
-    base = dict(psf_job_id="psf-1", engine_revision="abc123", submitted_at="2026-12-31T08:00:00Z")
-    assert normalize_clippyme_status({"status": "processing", "job_id": "ext-1"}, **base).state is JobState.RUNNING
+    base = dict(psf_job_id="psf-1", external_job_id="ext-1", engine_revision="abc123", submitted_at="2026-12-31T08:00:00Z")
+    assert normalize_clippyme_status({"status": "processing"}, **base).state is JobState.RUNNING
     assert normalize_clippyme_status({"status": "paused"}, **base).state is JobState.PAUSED
     assert normalize_clippyme_status({"status": "stopped"}, **base).state is JobState.STOPPED
     assert normalize_clippyme_status({"status": "mystery"}, **base).state is JobState.UNKNOWN
+
+
+def test_status_rejects_a_mismatched_external_job_id():
+    with pytest.raises(ValueError, match="does not match"):
+        normalize_clippyme_status(
+            {"status": "completed", "job_id": "other-job"},
+            psf_job_id="psf-1", external_job_id="ext-1",
+            engine_revision="abc123", submitted_at="2026-12-31T08:00:00Z",
+        )
 
 
 def test_candidates_normalize_source_times_and_engine_score():
