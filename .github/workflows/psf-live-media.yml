@@ -1,4 +1,4 @@
-name: PSF Live Media Inspection
+name: PSF Live Media Inspection and Fixture Validation
 
 on:
   push:
@@ -42,4 +42,4 @@ jobs:
           ffmpeg -version
           ffprobe -version
       - name: Run unit and real-media integration tests
-        run: pytest -q
+        run: pytest -q -ra
