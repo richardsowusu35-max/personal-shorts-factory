@@ -107,3 +107,13 @@ Stop processing if rights are missing, a claim cannot be substantiated, source c
 8. Export `get_manifest(campaign_id)` as the campaign's traceable state snapshot.
 
 The current SQLite implementation is single-node pilot infrastructure. It is not a web workspace, distributed scheduler, cloud object store or publisher. Do not describe the internal delivery-authorized state as permission to post to a social platform.
+
+
+## Batch planning before engine execution
+
+1. Move the campaign to `ready` only after brief, source rights and platform scope have been checked.
+2. Build a persisted batch with `CampaignBatchPlanner.plan`.
+3. Use bounded clip count and duration values supported by the OpenShorts adapter.
+4. Re-check each source file's SHA-256 and byte size; a changed file invalidates the plan.
+5. Store and inspect the plan before any external engine submission.
+6. Treat `planned` as a request specification only, not as a queued or running job.
