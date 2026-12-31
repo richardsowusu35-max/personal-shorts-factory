@@ -37,9 +37,12 @@ For non-trivial changes:
 
 Load only the skills relevant to the task; do not invoke every skill for every change.
 
+- Before milestones or when project health is uncertain: repository-audit (read-only).
+- Adding, revising or retiring skills: skill-evaluation.
 - External repository/package/model selection: open-source-intelligence, supply-chain-security.
 - Cross-boundary or difficult-to-reverse decisions: engineering-council.
 - New interfaces or behavior: test-design-and-contracts, media-pipeline-tdd.
+- Multi-stage media job execution: media-workflow-execution plus relevant specialist skills.
 - Audio, codecs, timestamps, subtitles and rendering: media-signal-engineering.
 - ASR, word timing, subtitle generation and animated captions: live-caption-engineering.
 - Opening moments and hook edits: hook-intelligence.
