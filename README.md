@@ -42,6 +42,15 @@ These are engineering hypotheses, not proof that an end-to-end workflow currentl
 | E04 | Editorial quality | Caption readability, cut quality, audio, context, MP4 playback |
 | E05 | Publishing | Authorization, upload result, metadata, retries, duplicate prevention |
 
+## Unified media capability architecture
+
+PSF is designed as the coordination and provenance layer for cooperating specialist engines: editorial clipping, visual restoration, motion processing, 2D/3D animation, generative workflows and final mastering. Processing is defect- and intent-driven; not every source passes through every engine. HD/4K/8K are delivery profiles, not quality guarantees.
+
+- [Unified Media Capability Architecture (ADR-002)](docs/architecture/ADR-002-unified-media-capability-architecture.md)
+- [Media Capability Registry 001](docs/integration/media-capability-registry-001.md)
+
+All additional tools remain candidates until isolated execution, licence/security review, adapter tests, output QA and human review pass.
+
 ## Repository map
 
 - `docs/architecture/`: architecture decisions and integration boundaries.
