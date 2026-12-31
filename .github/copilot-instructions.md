@@ -170,3 +170,14 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Persist a local job for each accepted engine job and attach it to the campaign. Do not blindly retry submitted or submitted-unverified tasks.
 - Campaign manifests may expose source hashes and engine IDs but must not expose local filesystem source paths, credentials or cookies.
 - Fake adapter CI is not proof of live OpenShorts execution. Keep polling, artifact retrieval, candidate normalization and rendered output QA as separate gates.
+
+
+## Ultra Pro production standard
+
+- Apply ADR-008 and the ultra-pro-production skill to professional campaign outputs.
+- Use psf_eval.ultra_pro.evaluate_ultra_pro as an evidence gate, not a media-quality oracle.
+- Require all seven dimensions: technical, visual, audio, captions, editorial, brand and accessibility.
+- Missing evidence, failed checks, mismatched profiles, unresolved major defects, failed decode, unverified source fidelity or missing human review cannot pass.
+- A blocker is a hard failure; a major defect requires remediation/review. Never average away a critical defect.
+- Preserve source media, processing lineage and matched controls. Do not equate resolution, bitrate or model scores with perceived quality.
+- Do not claim Ultra Pro, broadcast-ready or streaming-grade compliance until representative real outputs pass independent technical and human evaluation against an explicit profile.
