@@ -186,3 +186,8 @@ Use `psf_eval.campaign_workspace.SQLiteCampaignWorkspace` to persist campaign br
 ### Campaign batch planning
 
 Use `psf_eval.campaign_batch.CampaignBatchPlanner` after a campaign reaches `ready`. It verifies source files against registered hashes and builds a restart-safe task per source. The task bounds target clip count and duration for OpenShorts. Planning does not submit or execute the engine; use the next execution adapter mission only after the plan and rights are reviewed.
+
+
+### Controlled batch execution
+
+Use `psf_eval.campaign_batch_executor.CampaignBatchExecutor` only after the campaign is in `processing` and the persisted plan has been reviewed. Pass explicit operator rights confirmation and the exact registered campaign rights-record ID as the evidence reference. The executor creates a durable local job and attaches it to the campaign after OpenShorts accepts the request. Inspect the campaign manifest for task status and engine references. A `submitted-unverified` task must be reconciled manually; never resubmit blindly. This adapter has mocked contract tests only until a live self-hosted engine test passes.
