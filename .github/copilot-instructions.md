@@ -113,3 +113,10 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 
 
 - Durable local job state: use `psf_eval.job_store.SQLiteJobStore` only for local/single-node pilot use. Preserve append-only ordered events, transactionally update snapshots, enforce legal state transitions and idempotency, and never treat SQLite as a distributed queue. PostgreSQL, transactional outbox, broker and scheduler require separate implementation and verification.
+
+
+- Audience and trend research: load audience-growth-intelligence; use evidence-linked outliers and per-creator/platform/format median baselines.
+- Opening variants and hook tests: load hook-experiment-engineering and hook-intelligence; require visual, verbal and on-screen text layers, source fidelity, payoff alignment and human review.
+- Multi-platform packaging: load platform-native-distribution; separate platform post records and metrics, preserve a clean master, verify account/API authorization and require human approval.
+- Growth measurement: use `psf_eval.growth_intelligence`; hook scores are editorial rubrics, not virality probabilities. Never combine platform baselines or rank creators by raw views alone.
+- External audience-data providers: no paid API, account, scraper or credentials without an explicit approved decision. Prefer official APIs and first-party exports; do not bypass platform access controls.
