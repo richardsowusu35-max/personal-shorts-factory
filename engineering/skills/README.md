@@ -22,10 +22,12 @@ A task activates only the skills it needs. The sequence is a control system, not
 
 | Skill | Activate when | Required output |
 |---|---|---|
+| [Repository audit](repository-audit/SKILL.md) | Before milestones or when repository health is uncertain | Read-only evidence-backed audit with prioritized findings |
 | [Research-first](research-first/SKILL.md) | Selecting engines, libraries, APIs or diagnosing unknown behavior | Evidence ledger and decision |
 | [Plan and architecture](plan-architecture/SKILL.md) | Changing boundaries, interfaces, workflows or deployment | Approved plan and ADR if needed |
 | [Media pipeline TDD](media-pipeline-tdd/SKILL.md) | Implementing or changing processing behavior | Tests and minimal implementation |
 | [Test design and contracts](test-design-and-contracts/SKILL.md) | New interfaces, requirements or behavior changes | Requirement-to-test traceability |
+| [Skill evaluation](skill-evaluation/SKILL.md) | Adding, revising or retiring a skill | Comparative evaluation and regression cases |
 | [Engineering council](engineering-council/SKILL.md) | Cross-boundary, high-risk or difficult-to-reverse decisions | Decision brief with dissent and reversal criteria |
 | [Open-source intelligence](open-source-intelligence/SKILL.md) | Selecting external repositories, packages, models or tools | Dependency decision record |
 | [Supply-chain security](supply-chain-security/SKILL.md) | Dependencies, CI, containers, models and releases | Dependency/security/provenance record |
@@ -38,6 +40,7 @@ A task activates only the skills it needs. The sequence is a control system, not
 
 | Skill | Activate when | Required output |
 |---|---|---|
+| [Media workflow execution](media-workflow-execution/SKILL.md) | Running multi-stage ingest, transcription, clipping, captioning, rendering or export | Verified stage manifest and run report |
 | [Media signal engineering](media-signal-engineering/SKILL.md) | Codecs, timestamps, audio, framing, captions and rendering | Signal-processing specification |
 | [Live caption engineering](live-caption-engineering/SKILL.md) | ASR, word timing, subtitles, animated captions and caption QA | Transcript, timing data, rendered captions and QA report |
 | [Hook intelligence](hook-intelligence/SKILL.md) | Opening-hook discovery, ranking, editing and evaluation | Ranked candidates with source context and human review |
@@ -56,12 +59,14 @@ A task activates only the skills it needs. The sequence is a control system, not
 
 ## Operating principle
 
-A skill is a repeatable procedure with triggers, inputs, steps, outputs and stop conditions. A checklist without evidence is not a pass. Update skills only when a real run, defect, review or documented upstream change justifies improvement.
+A skill is a repeatable procedure with triggers, inputs, steps, outputs and stop conditions. A checklist without evidence is not a pass. Skills themselves must be evaluated on realistic tasks; prose quality is not proof of agent performance.
 
 ## External skill-library strategy
 
-Use [ECC](https://github.com/affaan-m/ECC), [Superpowers](https://github.com/obra/superpowers), [GitHub Awesome Copilot](https://github.com/github/awesome-copilot) and [Anthropic Skills](https://github.com/anthropics/skills) as sources of engineering patterns: research-first development, planning, TDD, systematic debugging, verification, code review, modular skill design, progressive loading and reusable agent workflows. Adapt patterns to this repository; do not copy a whole framework blindly.
+Use [ECC](https://github.com/affaan-m/ECC), [Superpowers](https://github.com/obra/superpowers), [GitHub Awesome Copilot](https://github.com/github/awesome-copilot), [Anthropic Skills](https://github.com/anthropics/skills), [MatiDegli/engineering-skills](https://github.com/MatiDegli/engineering-skills), [video-db/skills](https://github.com/video-db/skills), [timelapsetech/mediaskills](https://github.com/timelapsetech/mediaskills), and [calesthio/generative-media-skills](https://github.com/calesthio/generative-media-skills) as research sources for engineering discipline, agent coordination, media operations, production craft and skill evaluation.
 
-For every imported code, prompt, workflow or skill, record its upstream URL, commit/version and review date, exact copied/adapted material, licence and local changes. Prefer original local procedures based on verified project requirements. Skill text and code have separate provenance/licence considerations.
+Adapt principles to PSF; do not install or copy whole frameworks blindly. A repository being popular or skill-rich is not evidence that its code is suitable for PSF. VideoDB remains an unapproved external service and is not a dependency.
+
+For every imported code, prompt, workflow or skill, record its upstream URL, exact commit/version and review date, exact copied/adapted material, licence and local changes. Prefer original local procedures based on verified project requirements. Skill text, executable code, model weights and API use have separate provenance/licence considerations.
 
 Research recommends; implementation changes code; independent review challenges the change; verification reports actual results. Simulated council roles are not external expert approval.
