@@ -87,3 +87,8 @@ Defer campaign-level complexity if the first pilot cannot demonstrate repeated u
 ## Mission 029 implementation note
 
 `CampaignBatchPlanner` persists a plan and one task per registered source in the campaign's SQLite database. It verifies the campaign is ready/processing, checks rights-reference consistency, re-hashes each source and checks byte size against the asset registry, requires probed duration, and enforces OpenShorts target-clip and duration bounds. Plan IDs are idempotent only when the full plan payload matches. The planner does not submit jobs or make a live-engine claim.
+
+
+## Mission 030 implementation note
+
+The controlled batch executor submits planned source tasks through the existing OpenShorts REST adapter. It requires a processing campaign, explicit rights confirmation and a rights evidence reference matching the campaign's registered rights-record ID. Each accepted engine request gets a durable local PSF job and campaign link; engine IDs and task outcomes are reflected in the campaign manifest and append-only events. The manifest excludes local source paths. Duplicate submissions are suppressed; uncertain remote acceptance is quarantined as `submitted-unverified`. The adapter boundary has fake-client tests only: no live OpenShorts server, remote polling or artifact retrieval has been verified.
