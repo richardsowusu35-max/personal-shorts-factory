@@ -1,6 +1,6 @@
 # Mission 010: Live Workflow Source Adoption and Real Media Inspection
 
-**Status:** FFprobe inspector and operational skill committed; integration fixture awaits a CI run that includes the new test file.
+**Status:** FFprobe inspector and operational skill committed; generated-media integration test now confirmed in CI.
 **Date:** 2026-12-31
 **Branch:** `mission-001/integration-foundation`
 
@@ -25,10 +25,16 @@ Exact inspected file blob IDs and adoption decisions are in [live-media-workflow
 
 ## Verification status — important distinction
 
-The dedicated workflow's first run (#1) succeeded:
+The dedicated workflow's first run (#1) succeeded but predated the new fixture test:
 https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52938371524
 
-However, its log reported **66 passed**, the same count as the pre-existing suite. The new `test_ffprobe_inspector.py` was committed after that run, so this run does **not** prove the real FFmpeg fixture test executed. The test file and workflow are present on the working branch, but a subsequent CI run including that file has not yet been confirmed. Do not claim real-fixture CI success until the log shows the expanded test count and the integration test is not skipped.
+The dedicated workflow run #5 executed the real-media test:
+https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52939316603
+
+Normal unit workflow run #116:
+https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52939316624
+
+The first run reported 66 passed and preceded inclusion of the new fixture test. A subsequent run #5 did include it and reported **85 passed in 0.26s**, with no skipped tests in the FFmpeg-enabled job. The real FFmpeg-generated media fixture was therefore executed successfully. The normal unit workflow run #116 reported **84 passed, 1 skipped**; the skip is expected because the normal runner does not install FFmpeg. The dedicated media workflow is the authoritative integration result.
 
 The normal unit workflow also passed 66 tests in run #103:
 https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52938371459
