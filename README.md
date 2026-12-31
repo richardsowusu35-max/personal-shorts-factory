@@ -268,3 +268,8 @@ Ultra Pro is a multidimensional, evidence-backed acceptance standard covering te
 ## Mission 037 — Defect-driven finishing graph planner
 
 Added `psf_eval.finishing_graph` to translate confirmed, evidence-backed source defects into a minimal ordered finishing graph. It requires exact source hash and rights-record continuity, a target profile, matching registered capabilities at contract-passed/quality-passed/approved evidence state, and records selected/bypassed/rejected operations, dependencies, input/output asset IDs, parameter digests and a deterministic graph digest. The planner does not execute media workers or claim quality improvement. See [ADR-009](docs/architecture/ADR-009-finishing-graph-planner.md), [planner](src/psf_eval/finishing_graph.py), [tests](tests/test_finishing_graph.py) and [skill](engineering/skills/finishing-graph-planning/SKILL.md).
+
+
+## PSF Ultimate System Architecture
+
+The system-wide target architecture, bounded contexts, canonical data model, state machines, worker contracts, Ultra Pro quality gates, deployment strategy, security, observability, operator workspaces and phased delivery plan are documented in [PSF Ultimate System Architecture 001](docs/architecture/PSF-ULTIMATE-SYSTEM-ARCHITECTURE-001.md). The architecture describes the target system; it does not claim all components are implemented or production-deployed. The [ultimate-system-delivery skill](engineering/skills/ultimate-system-delivery/SKILL.md) governs mission sequencing and verification.
