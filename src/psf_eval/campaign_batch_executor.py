@@ -229,7 +229,7 @@ class CampaignBatchExecutor:
                 ))
             except Exception as exc:
                 current = self.workspace.job_store.get_snapshot(local_job_id)
-                diagnostic = f"{type(exc).__name__}: {str(exc)}"[:500]
+                diagnostic = f"{type(exc).__name__}: campaign engine submission failed"
                 # If the remote accepted the request but returned an unrecognized state,
                 # preserve its ID and stop retries until an operator reconciles it.
                 remote_id = engine_job.job_id if engine_job is not None else None
