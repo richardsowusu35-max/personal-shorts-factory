@@ -63,3 +63,8 @@ Stop if rights or model terms are unclear, assets are missing, scene dependencie
 ## Required output
 
 A production manifest with project/scene references, shot ranges, asset and model provenance, tool versions, render settings, output hashes, validation results, resource use and human-review decisions.
+
+
+## Cooperative production boundary
+
+Animation is a separate authored production branch in [ADR-003](../../docs/architecture/ADR-003-cooperative-media-production-system.md). Animation shots may be introduced into a live-action edit as independently versioned assets, but an animation-only production does not require a clipper or restoration engine. Track scene and asset dependencies, exact render settings, colour pipeline, frame/time mapping and model/checkpoint provenance.
