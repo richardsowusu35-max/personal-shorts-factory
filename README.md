@@ -95,3 +95,8 @@ This is an architecture and skills milestone. The adapters, restoration workers 
 ### Shared engine interoperability contracts
 
 The first executable interoperability contracts are in `src/psf_eval/engine_interop.py`, with tests in `tests/test_engine_interop.py`. They define normalized media profiles, worker input requirements, compatibility checks and a common specialist-stage adapter protocol. The included fake adapter is a contract fixture only; no real media engine has been connected by this milestone.
+
+
+### Mission 009 verification
+
+- [Shared media interoperability contracts and test report](docs/testing/mission-009-interoperability-contracts.md) — 66 unit tests passed in CI. This validates metadata and adapter contracts, not real engine integration.
