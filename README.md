@@ -191,3 +191,13 @@ The registry shares the durable job database, verifies on-disk size and SHA-256 
 - [Hook scoring and performance analysis contracts](src/psf_eval/growth_intelligence.py)
 
 This is a research and measurement foundation, not a viral guarantee. Publishing remains disabled pending rights, authorization and human approval. CI: 125 unit tests passed (7 FFmpeg-dependent skipped); FFmpeg-enabled CI passed all 132 tests.
+
+
+## Audience growth intelligence and distribution
+
+- [ADR-005: Growth Intelligence and Distribution Architecture](docs/architecture/ADR-005-growth-intelligence-and-distribution.md)
+- [Persistent growth experiment store](src/psf_eval/growth_store.py)
+- [Growth store tests](tests/test_growth_store.py)
+- [Growth source-adoption research](docs/research/audience-growth-source-adoption-001.md)
+
+PSF now has a durable local record for growth hypotheses, control/treatment hook variants, per-platform post records and source-linked analytics snapshots. This is a measurement foundation, not an automated publisher or a guarantee of reach. Platform integrations, actual audience experiments and analytics ingestion remain separate acceptance gates.
