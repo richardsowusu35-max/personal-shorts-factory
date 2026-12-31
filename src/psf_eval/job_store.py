@@ -5,7 +5,7 @@ repository boundary and transactional behavior for development and pilot work.
 """
 from __future__ import annotations
 
-from dataclasses import asdict
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -49,7 +49,7 @@ class SQLiteJobStore:
         return connection
 
     def _initialize(self) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.execute("PRAGMA journal_mode = WAL")
             connection.executescript(
                 """
