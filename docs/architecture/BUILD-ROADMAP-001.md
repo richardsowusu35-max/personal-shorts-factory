@@ -84,11 +84,11 @@ Source adoption report evaluates ScrapeCreators, Vyral Content Skills, OpenShort
 
 ## Mission 019 — persistent growth experiment and analytics store
 
-Added src/psf_eval/growth_store.py and tests. The SQLite pilot persists experiment hypotheses, control/treatment variants, approved per-platform post records and append-only analytics snapshots with elapsed post age and source provenance. It enforces human approval, platform/format consistency, timezone-aware timestamps and idempotent observations. See ADR-005. No platform account, analytics API, scraper or publisher is connected. CI verification pending at commit time.
+Added src/psf_eval/growth_store.py, tests, and src/psf_eval/growth_csv.py. The SQLite pilot persists experiment hypotheses, control/treatment variants, approved per-platform post records and append-only analytics snapshots with elapsed post age and source provenance. CSV normalization requires explicit mappings and preserves missing values, file hash and row provenance. Lifecycle gates require approved variants, running experiments, a platform post receipt and published posts before analytics can be recorded. See ADR-005. No platform account, analytics API, scraper or publisher is connected. Unit CI #217 passed 146 tests (7 skips); FFmpeg-enabled CI #40 passed all 153 tests.
 
 ## Next growth milestones
 
-- Mission 020: first-party analytics CSV normalization (explicit mappings, export hash and row provenance); implemented in psf_eval.growth_csv with tests. Next add approved API adapters only after platform permission review.
+- Mission 020: first-party analytics CSV normalization (explicit mappings, export hash and row provenance); implemented and verified in psf_eval.growth_csv.
 - Mission 021: official analytics API adapters and platform-specific metric dictionaries, subject to current official documentation and account scopes.
 - Mission 022: audience comment/topic evidence store, trend freshness/decay model and source-linked research briefs.
 - Mission 023: controlled hook experiment analysis with exposure-aware comparisons, confidence/uncertainty and repeated-test promotion rules.
