@@ -181,3 +181,13 @@ Mission 015 adds bounded same-origin retrieval, redirect rejection, deterministi
 - [Asset registry tests](tests/test_asset_registry.py)
 
 The registry shares the durable job database, verifies on-disk size and SHA-256 before registration, links assets to existing jobs, enforces parent-before-child provenance and matching rights references, and supports restart-safe retrieval. A bridge registers fully decoded OpenShorts outputs as derived assets with source lineage. It stores metadata only; it does not move media files or replace object storage. SQLite remains a single-node pilot implementation. CI #173 passed 118 tests (7 FFmpeg-dependent skips); FFmpeg-enabled CI #26 passed all 125 tests.
+
+
+### Audience growth and hook engineering
+- [Audience growth source adoption report](docs/research/audience-growth-source-adoption-001.md)
+- [Audience growth intelligence skill](engineering/skills/audience-growth-intelligence/SKILL.md)
+- [Hook experiment engineering skill](engineering/skills/hook-experiment-engineering/SKILL.md)
+- [Platform-native distribution skill](engineering/skills/platform-native-distribution/SKILL.md)
+- [Hook scoring and performance analysis contracts](src/psf_eval/growth_intelligence.py)
+
+This is a research and measurement foundation, not a viral guarantee. Publishing remains disabled pending rights, authorization and human approval.
