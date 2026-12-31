@@ -100,3 +100,14 @@ The first executable interoperability contracts are in `src/psf_eval/engine_inte
 ### Mission 009 verification
 
 - [Shared media interoperability contracts and test report](docs/testing/mission-009-interoperability-contracts.md) — 66 unit tests passed in CI. This validates metadata and adapter contracts, not real engine integration.
+
+
+### Live media workflow and real inspection
+
+- [Live media workflow skill](engineering/skills/live-media-workflow/SKILL.md)
+- [Live workflow source adoption record](docs/research/live-media-workflow-source-adoption-001.md)
+- [FFprobe inspector](src/psf_eval/ffprobe_inspector.py)
+- [FFprobe inspector tests](tests/test_ffprobe_inspector.py)
+- [FFmpeg-enabled CI workflow](.github/workflows/psf-live-media.yml)
+
+The inspector invokes FFprobe read-only, stores the source SHA-256 and byte size, normalizes probe metadata and retains the raw response. CI generates a synthetic media fixture and inspects it with real FFmpeg/FFprobe. This does not yet implement a worker queue, live progress dashboard, transcoder adapter, stream capture or publishing.
