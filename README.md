@@ -173,3 +173,11 @@ The adapter submits rights-confirmed local files to a trusted self-hosted OpenSh
 - [Artifact retrieval tests](tests/test_artifact_retrieval.py)
 
 Mission 015 adds bounded same-origin retrieval, redirect rejection, deterministic PSF filenames, no-overwrite promotion, FFprobe inspection, duration checks, full FFmpeg decode and SHA-256 provenance. CI and live OpenShorts-server execution are separate acceptance gates.
+
+
+### Mission 016 — persistent asset registry
+
+- [SQLite asset registry](src/psf_eval/asset_registry.py)
+- [Asset registry tests](tests/test_asset_registry.py)
+
+The registry shares the durable job database, verifies on-disk size and SHA-256 before registration, links assets to existing jobs, enforces parent-before-child provenance and matching rights references, and supports restart-safe retrieval. It stores metadata only; it does not move media files or replace object storage. SQLite remains a single-node pilot implementation.
