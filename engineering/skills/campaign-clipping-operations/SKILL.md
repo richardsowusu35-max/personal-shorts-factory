@@ -93,3 +93,17 @@ No rendered output is public-ready merely because the engine returned success.
 
 ## Stop conditions
 Stop processing if rights are missing, a claim cannot be substantiated, source context is incomplete, platform profile is unknown, a render fails independent validation, or human approval is absent. Stop distribution if platform authorization, destination scope or explicit operator approval is missing.
+
+
+## Using the persistent campaign workspace
+
+1. Initialize `SQLiteCampaignWorkspace` with the same file-backed SQLite path and repository instances used by `SQLiteAssetRegistry` and `SQLiteJobStore`.
+2. Register and independently probe source media before creating the campaign. Campaign source assets must carry the same registered rights record reference as the campaign brief.
+3. Create the campaign; identical brief replay is idempotent and conflicting reuse of a campaign ID is rejected.
+4. Attach only jobs already present in the durable job journal.
+5. Add clip candidates with exact source in/out timecodes. The workspace checks source duration, selected destination scope, hooks, context and fidelity.
+6. Record review outcome, reviewer identity and meaningful notes. Review decisions appear in the manifest and event history.
+7. Move the campaign through its gated state machine. Campaign approval is blocked until every clip is human-approved. Internal delivery authorization requires an explicit authorization reference.
+8. Export `get_manifest(campaign_id)` as the campaign's traceable state snapshot.
+
+The current SQLite implementation is single-node pilot infrastructure. It is not a web workspace, distributed scheduler, cloud object store or publisher. Do not describe the internal delivery-authorized state as permission to post to a social platform.
