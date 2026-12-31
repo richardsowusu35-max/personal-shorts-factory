@@ -90,3 +90,8 @@ The forks and specialist engines are designed to cooperate through typed assets,
 - [Engine cooperation skill](engineering/skills/engine-cooperation/SKILL.md)
 
 This is an architecture and skills milestone. The adapters, restoration workers and animation workers still require isolated execution and acceptance tests before production use.
+
+
+### Shared engine interoperability contracts
+
+The first executable interoperability contracts are in `src/psf_eval/engine_interop.py`, with tests in `tests/test_engine_interop.py`. They define normalized media profiles, worker input requirements, compatibility checks and a common specialist-stage adapter protocol. The included fake adapter is a contract fixture only; no real media engine has been connected by this milestone.
