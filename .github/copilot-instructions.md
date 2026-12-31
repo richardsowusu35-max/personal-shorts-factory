@@ -131,3 +131,6 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Never compare raw views across different accounts/platforms/formats as if they were equivalent. Missing metrics are unknown, not zero. Keep snapshots append-only.
 - Publishing remains disabled by default. Do not connect unofficial scraping, browser login automation, cookies or platform accounts without a separate approved integration mission.
 - See ADR-005 for the growth intelligence and distribution architecture.
+
+
+- For creator-authorized analytics CSV files, use first-party-analytics-ingestion and psf_eval.growth_csv. Require explicit column mappings and source provenance; never convert blank metrics to zero. Store normalized observations through psf_eval.growth_store. No unofficial login scraping or cookie-based access.
