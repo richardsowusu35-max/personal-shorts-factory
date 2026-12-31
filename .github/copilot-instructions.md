@@ -145,3 +145,14 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Stop on login requirements, platform blocks, rate limits or unclear permission. Preserve source URL, query, retrieval time, publication time, backend, completeness and provenance.
 - Upstream documentation currently conflicts about Chrome-cookie import; PSF's stricter no-cookie policy applies regardless. See ADR-006 and the source-adoption report.
 - Do not install Agent Reach in Android or production until platform/browser compatibility, dependency licences and security are independently tested.
+
+
+## Campaign clipping operations
+
+- Use campaign-clipping-operations and psf_eval.campaigns for campaign brief, audience, objective, core message, CTA, rights-cleared source assets, selected platforms and per-platform clip profiles.
+- Keep campaign facts/proof points separate from audience research hypotheses and creative interpretation.
+- Every clip must retain source asset and exact in/out timecodes; context and source fidelity are hard gates.
+- Each destination has an explicit versioned platform profile. Do not assume one export fits all platforms.
+- Require technical, factual, brand, accessibility and human review of the rendered clip before approval.
+- Campaign approval is not publication authorization. Keep public publishing disabled unless a separate authorized distribution gate passes.
+- See ADR-007 for campaign orchestration and mission sequence.
