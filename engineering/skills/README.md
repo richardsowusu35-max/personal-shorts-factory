@@ -36,6 +36,16 @@ A task activates only the skills it needs. The sequence is a control system, not
 | [Observability and recovery](observability-and-recovery/SKILL.md) | Long-running and unattended jobs | State machine, retry policy and recovery tests |
 | [Verification and release](verification-release/SKILL.md) | Completing a change or preparing a release | Verification record and rollback plan |
 
+## Fork-engine cooperation
+
+| Skill | Source fork | Activate when |
+|---|---|---|
+| [OpenShorts engine adapter](openshorts-engine-adapter/SKILL.md) | [richardsowusu35-max/openshorts](https://github.com/richardsowusu35-max/openshorts) | Working with its native Agent Skill, API/MCP, asynchronous jobs, recutting or captions |
+| [ClippyMe engine adapter](clippyme-engine-adapter/SKILL.md) | [richardsowusu35-max/clippyme](https://github.com/richardsowusu35-max/clippyme) | Evaluating its preflight, checkpoints, recovery, retries, QA and edit composition |
+| [Highlight engine benchmark](highlight-engine-benchmark/SKILL.md) | [AI-Youtube-Shorts-Generator fork](https://github.com/richardsowusu35-max/AI-Youtube-Shorts-Generator) plus other engines | Comparing moment detection, chunking, deduplication and editorial usefulness |
+
+See [Fork Skill Cooperation 001](../../docs/integration/fork-skill-cooperation-001.md) for source inventory, contract boundaries and adoption gates.
+
 ## Media intelligence and editorial
 
 | Skill | Activate when | Required output |
