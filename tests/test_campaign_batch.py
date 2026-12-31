@@ -56,7 +56,7 @@ def test_batch_plan_is_idempotent_for_same_plan_id_and_payload(tmp_path):
 
 def test_batch_plan_rejects_unready_campaign(tmp_path):
     _, workspace, planner = setup(tmp_path)
-    workspace.transition_campaign("campaign-1", CampaignState.PROCESSING, actor_id="operator")
+    workspace.transition_campaign("campaign-1", CampaignState.BLOCKED, actor_id="operator")
     with pytest.raises(CampaignBatchError, match="ready or processing"):
         planner.plan("campaign-1", plan_id="batch-002")
 
