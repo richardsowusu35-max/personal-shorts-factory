@@ -77,3 +77,8 @@ A campaign is the unit of planning and reporting. A clip is a reviewed creative 
 ## Reversal criteria
 
 Defer campaign-level complexity if the first pilot cannot demonstrate repeated use across at least two campaign briefs. Keep the contract layer but do not add distributed services, a new database or a campaign microservice until workload and multi-user needs justify them.
+
+
+## Mission 028 implementation note
+
+`SQLiteCampaignWorkspace` shares the existing file-backed SQLite database with `SQLiteAssetRegistry` and `SQLiteJobStore`. It persists campaign briefs, ordered source references, job attachments, clip candidates, review outcomes/notes and append-only campaign events. The manifest joins source hashes, job snapshots, clip records and campaign state. Creation validates registered source assets and matching rights record IDs; clip insertion validates timecodes against the source's probed duration and selected platform scope. Campaign approval requires every registered clip to be human-approved. Internal delivery authorization requires an explicit authorization reference and does not authorize platform publication. This is single-node pilot persistence; no web UI, distributed queue or multi-user production deployment is claimed.
