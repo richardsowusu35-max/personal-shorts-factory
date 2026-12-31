@@ -17,6 +17,7 @@
 - Enforces rights-record continuity from parent to derived asset.
 - Requires transformation, capability, parameter digest and validation reference for derived assets.
 - Supports idempotent same-asset/job/role registration.
+- Includes a registration bridge for independently decoded OpenShorts artifacts; it verifies the decode flag, source asset and rights continuity, then registers the output as a derived child with engine-job/clip provenance.
 - Provides get, list-for-job and children-of queries.
 - Transactional registration and foreign keys.
 
@@ -28,4 +29,6 @@
 - Live OpenShorts execution remains unproven.
 
 ## Tests
-Eight tests cover persistence/reopen, idempotency, changed file detection, job foreign keys, parent ordering, derived lineage, rights continuity and per-job asset listing.
+Ten tests cover persistence/reopen, idempotency, changed file detection, job foreign keys, parent ordering, derived lineage, rights continuity, per-job asset listing and the validated-artifact registration bridge.
+
+The first CI attempt exposed a test-fixture issue: the changed file had a different byte size, so the size check correctly failed before the hash check. The fixture was corrected to mutate the bytes without changing length; the corrected workflow is running.
