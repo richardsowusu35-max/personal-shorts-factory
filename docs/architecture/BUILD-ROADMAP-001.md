@@ -62,3 +62,8 @@ Measure wall time, CPU, peak memory, VRAM, temporary disk, output size, queue wa
 ## Mission 013 implementation note
 
 `src/psf_eval/private_workflow.py` now connects rights preflight, the SQLite event journal, measured FFmpeg progress, independent media validation and a private provenance manifest. Successful jobs stop at `review_required`; they are not auto-approved, completed or published. Integration tests cover the real FFmpeg path, rights denial and cancellation persistence. This remains a local single-worker vertical slice; it is not a distributed scheduler or production deployment.
+
+
+## Mission 014 implementation note
+
+The OpenShorts REST adapter is implemented in `src/psf_eval/openshorts_adapter.py`. It supports bounded local-file multipart submission, explicit rights confirmation, HTTPS for remote endpoints, async status normalization and candidate clip metadata validation. It has no publishing method and does not yet retrieve artifacts. Mocked HTTP contract tests are in `tests/test_openshorts_adapter.py`. The live self-hosted engine and quality gates remain outstanding.
