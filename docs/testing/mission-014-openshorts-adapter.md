@@ -1,6 +1,6 @@
 # Mission 014 — OpenShorts Editorial Adapter
 
-**Status:** Adapter implemented; contract CI and live self-hosted execution pending.
+**Status:** Adapter implemented; mocked contract tests passed in CI; live self-hosted execution pending.
 **Branch:** mission-001/integration-foundation
 
 ## Source interface reviewed
@@ -25,4 +25,4 @@ No publishing, no auto low-quality override, no hosted endpoint default, no arti
 6. Human review before release.
 
 ## Evidence
-Adapter code and mocked HTTP contract tests are implemented. No live engine execution or output-quality claim is made.
+Dedicated FFmpeg-enabled workflow #18 passed **107 tests in 1.18s** (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52943818008). The ordinary unit workflow #152 passed **100 tests and skipped 7 FFmpeg-dependent tests** (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52943818013). The seven new adapter tests executed in the dedicated workflow. No live OpenShorts server execution or output-quality claim is made.
