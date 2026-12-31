@@ -1,6 +1,6 @@
 # Mission 013 — Private Production Vertical Slice
 
-**Status:** Implemented; CI verification pending.
+**Status:** Implemented and verified by FFmpeg-enabled CI.
 **Branch:** mission-001/integration-foundation
 
 ## Connected path
@@ -27,7 +27,7 @@ Operator rights confirmation and evidence reference -> file-backed SQLite job cr
 
 ## Verification required
 
-The dedicated FFmpeg-enabled GitHub Actions workflow must execute the new tests. Expected new suite includes a real private workflow run, rights-denial test, and cancellation persistence test. The ordinary unit runner is expected to skip FFmpeg-dependent cases; report skipped tests separately. Do not mark Mission 013 complete until logs confirm the new test file ran and the workflow passed.
+Dedicated FFmpeg-enabled workflow #16 passed **100 tests in 1.96s** (run: https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52943310508). The ordinary unit workflow #143 passed **93 tests and skipped 7 FFmpeg-dependent tests** (run: https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52943310559). The dedicated run's total increased from 97 to 100 after adding the three Mission 013 tests; all three passed on the runner with FFmpeg/FFprobe installed.
 
 ## Limits
 
