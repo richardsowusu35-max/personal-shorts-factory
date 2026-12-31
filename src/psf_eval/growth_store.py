@@ -223,6 +223,14 @@ class SQLiteGrowthStore:
         _timestamp(variant.created_at, "created_at")
         with closing(self._connect()) as db:
             try:
+                experiment = db.execute(
+                    "SELECT status FROM growth_experiments WHERE experiment_id=?",
+                    (variant.experiment_id,),
+                ).fetchone()
+                if experiment is None:
+                    raise GrowthStoreError("unknown experiment for hook variant")
+                if experiment["status"] not in {"draft", "ready"}:
+                    raise GrowthStoreError("hook variants are immutable after experiment starts")
                 db.execute(
                     """INSERT INTO hook_variants VALUES (?,?,?,?,?,?,?,?,?)""",
                     (variant.variant_id, variant.experiment_id, variant.candidate_id,
@@ -248,7 +256,7 @@ class SQLiteGrowthStore:
             try:
                 db.execute("BEGIN IMMEDIATE")
                 variant = db.execute(
-                    """SELECT v.experiment_id, v.approved_by, e.platform, e.format_id
+                    """SELECT v.experiment_id, v.approved_by, e.platform, e.format_id, e.status AS experiment_status
                        FROM hook_variants v JOIN growth_experiments e
                        ON e.experiment_id=v.experiment_id WHERE v.variant_id=?""",
                     (post.variant_id,),
@@ -257,6 +265,10 @@ class SQLiteGrowthStore:
                     raise GrowthStoreError("post variant must belong to the specified experiment")
                 if variant["approved_by"] is None:
                     raise GrowthStoreError("human approval is required before a post can be recorded")
+                if variant["experiment_status"] != "running":
+                    raise GrowthStoreError("experiment must be running before a post can be recorded")
+                if post.status == "published" and not _nonblank(post.platform_post_ref):
+                    raise GrowthStoreError("published posts require a platform post reference")
                 if variant["platform"] != post.platform.value or variant["format_id"] != post.format_id:
                     raise GrowthStoreError("post platform and format must match the experiment")
                 db.execute(
@@ -291,6 +303,12 @@ class SQLiteGrowthStore:
         with closing(self._connect()) as db:
             try:
                 db.execute("BEGIN IMMEDIATE")
+                post = db.execute("SELECT status FROM growth_posts WHERE post_id=?",
+                                  (snapshot.post_id,)).fetchone()
+                if post is None:
+                    raise GrowthStoreError("metrics require an existing post")
+                if post["status"] != "published":
+                    raise GrowthStoreError("metrics can only be recorded for published posts")
                 existing = db.execute("SELECT * FROM metrics_snapshots WHERE snapshot_id=?",
                                       (snapshot.snapshot_id,)).fetchone()
                 if existing is not None:
