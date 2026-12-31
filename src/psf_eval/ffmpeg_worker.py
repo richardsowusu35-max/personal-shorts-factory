@@ -257,7 +257,8 @@ class FFmpegTranscodeWorker:
             output_inspection = self.inspector.inspect(partial)
             if output_inspection.profile.width != source_inspection.profile.width or output_inspection.profile.height != source_inspection.profile.height:
                 raise FFmpegWorkerError("output geometry differs from source; unexpected resize")
-            if output_inspection.profile.video_codec != self.profile.video_codec:
+            expected_video_codec = {"libx264": "h264"}[self.profile.video_codec]
+            if output_inspection.profile.video_codec != expected_video_codec:
                 raise FFmpegWorkerError("output video codec does not match approved profile")
             if source_inspection.profile.audio_codec and output_inspection.profile.audio_codec != self.profile.audio_codec:
                 raise FFmpegWorkerError("output audio codec does not match approved profile")
