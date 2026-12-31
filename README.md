@@ -156,3 +156,12 @@ The file-backed SQLite pilot store persists ordered job events and snapshots tra
 - [Private production workflow skill](engineering/skills/private-production-workflow/SKILL.md)
 
 Connects the file-backed SQLite job/event store to the bounded FFmpeg worker: default-deny operator rights confirmation, source preflight, lifecycle persistence, measured progress events, independently validated private MP4, atomic provenance manifest and mandatory `review_required` state. Public distribution remains explicitly unauthorized. Verified by FFmpeg-enabled CI #16: 100 tests passed, including the real private workflow, rights denial and cancellation persistence. This remains a local single-worker pilot, not a deployed production service.
+
+
+### Mission 014 — OpenShorts adapter foundation
+
+- [OpenShorts REST adapter](src/psf_eval/openshorts_adapter.py)
+- [Adapter contract tests](tests/test_openshorts_adapter.py)
+- [Mission 014 report](docs/testing/mission-014-openshorts-adapter.md)
+
+The adapter submits rights-confirmed local files to a trusted self-hosted OpenShorts endpoint, polls asynchronous job state and normalizes candidate clip metadata. It deliberately exposes no publishing method and does not yet retrieve or accept output artifacts. Adapter contract tests and live engine execution are separate acceptance gates.
