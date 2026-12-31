@@ -181,3 +181,12 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - A blocker is a hard failure; a major defect requires remediation/review. Never average away a critical defect.
 - Preserve source media, processing lineage and matched controls. Do not equate resolution, bitrate or model scores with perceived quality.
 - Do not claim Ultra Pro, broadcast-ready or streaming-grade compliance until representative real outputs pass independent technical and human evaluation against an explicit profile.
+
+
+## Finishing graph planning
+
+- Use psf_eval.finishing_graph only after source diagnostics; only confirmed defects with evidence references select operations.
+- Require exact source hash and rights-record continuity, target profile, matching capability operation and capability evidence state of contract-passed, quality-passed or approved.
+- Preserve operator rejections; never silently substitute a worker.
+- Keep the original immutable; every planned stage has explicit dependencies and derived output identity.
+- A finishing graph is a plan, not execution or proof of improvement. Compare every executed stage against a matched untouched control and independently validate outputs.
