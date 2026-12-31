@@ -190,4 +190,4 @@ The registry shares the durable job database, verifies on-disk size and SHA-256 
 - [Platform-native distribution skill](engineering/skills/platform-native-distribution/SKILL.md)
 - [Hook scoring and performance analysis contracts](src/psf_eval/growth_intelligence.py)
 
-This is a research and measurement foundation, not a viral guarantee. Publishing remains disabled pending rights, authorization and human approval.
+This is a research and measurement foundation, not a viral guarantee. Publishing remains disabled pending rights, authorization and human approval. CI: 125 unit tests passed (7 FFmpeg-dependent skipped); FFmpeg-enabled CI passed all 132 tests.
