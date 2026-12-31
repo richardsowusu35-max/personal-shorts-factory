@@ -120,3 +120,10 @@ The live workflow is informed by SVT Encore's queue/worker/progress design, Clip
 ## Real media inspection
 
 `psf_eval.ffprobe_inspector.FFprobeInspector` performs read-only FFprobe inspection, normalizes media metadata, records source SHA-256/size and retains the raw probe response. Run `tests/test_ffprobe_inspector.py` and the dedicated `PSF Live Media Inspection` workflow to verify actual FFmpeg-generated fixtures. This is an inspector, not yet a transcoder, scheduler or live-stream monitor.
+
+
+## Runtime and orchestration contracts
+
+Use `psf_eval.runtime_contracts` for the engine-neutral job lifecycle, ordered event envelope, measured progress validation, secret-safe metadata and legal state transitions. These are pure domain contracts; durable storage, event broker, scheduler and dashboard are later implementation missions.
+
+See [ADR-004: Complete Production Architecture](../../docs/architecture/ADR-004-complete-production-architecture.md) and [Build Roadmap 001](../../docs/architecture/BUILD-ROADMAP-001.md).
