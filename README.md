@@ -62,3 +62,8 @@ All additional tools remain candidates until isolated execution, licence/securit
 ## Status
 
 **Not production-ready.** No successful end-to-end run has been established. The next milestone is to validate the processing path on one authorized sample before implementing publishing automation.
+
+
+### Executable media contracts
+
+The first versioned asset/graph contract implementation is in `src/psf_eval/media_contracts.py`, with tests in `tests/test_media_contracts.py`. It defines media assets, capability records, processing plans/stages, run records, derived-asset lineage and quality assessments. These are metadata contracts, not a connected media storage service or execution scheduler.
