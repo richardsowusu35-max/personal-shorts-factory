@@ -40,7 +40,7 @@ A task activates only the skills it needs. The sequence is a control system, not
 | [Test design and contracts](test-design-and-contracts/SKILL.md) | New interfaces, requirements or behavior changes | Requirement-to-test traceability matrix |
 | [Media signal engineering](media-signal-engineering/SKILL.md) | Codecs, timestamps, audio, framing, captions and rendering | Signal-processing specification and measurements |
 | [Supply-chain security](supply-chain-security/SKILL.md) | Dependencies, CI, containers, models and releases | Dependency/security/provenance record |
-| [Observability and recovery](observability-and-recovery/SKILL.md) | Long-running jobs and unattended processing | State machine, retry policy and recovery tests |
+| [Observability and recovery](observability-and-recovery/SKILL.md) | Long-running jobs and unattended processing | State machine, retry policy and recovery tests |\n| [Live caption engineering](live-caption-engineering/SKILL.md) | ASR, word timing, subtitles, animated captions and caption QA | Transcript, timing data, rendered captions and QA report |\n| [Hook intelligence](hook-intelligence/SKILL.md) | Opening-hook discovery, ranking, editing and evaluation | Ranked hook candidates with context and human review |
 
 ## Operating principle
 
