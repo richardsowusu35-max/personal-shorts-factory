@@ -35,6 +35,12 @@ A task activates only the skills it needs. The sequence is a control system, not
 | [Rights and security](rights-security/SKILL.md) | Handling source media, credentials, accounts, logs, or publishing | Threat/rights checks and safe handling |
 | [Verification and release](verification-release/SKILL.md) | Completing a change or preparing a release | Verification record and rollback plan |
 | [Reliability and recovery](reliability-recovery/SKILL.md) | Background jobs, retries, interruptions, duplicate outputs/uploads | State-transition and recovery tests |
+| [Engineering council](engineering-council/SKILL.md) | Cross-boundary or high-risk decisions | Decision brief with dissent and reversal criteria |
+| [Open-source intelligence](open-source-intelligence/SKILL.md) | Selecting external repositories, packages, models or tools | Dependency decision record |
+| [Test design and contracts](test-design-and-contracts/SKILL.md) | New interfaces, requirements or behavior changes | Requirement-to-test traceability matrix |
+| [Media signal engineering](media-signal-engineering/SKILL.md) | Codecs, timestamps, audio, framing, captions and rendering | Signal-processing specification and measurements |
+| [Supply-chain security](supply-chain-security/SKILL.md) | Dependencies, CI, containers, models and releases | Dependency/security/provenance record |
+| [Observability and recovery](observability-and-recovery/SKILL.md) | Long-running jobs and unattended processing | State machine, retry policy and recovery tests |
 
 ## Operating principle
 
