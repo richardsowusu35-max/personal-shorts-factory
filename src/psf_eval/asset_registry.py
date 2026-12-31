@@ -226,7 +226,12 @@ class SQLiteAssetRegistry:
             raise AssetRegistryError("source asset must be registered before its derived clip")
         if parent.asset.rights_record_id != rights_record_id:
             raise AssetRegistryError("derived artifact rights must match the registered source")
-        media_probe = asdict(profile) if hasattr(profile, "__dataclass_fields__") else dict(profile)
+        if isinstance(profile, Mapping):
+            media_probe = dict(profile)
+        elif hasattr(profile, "__dataclass_fields__"):
+            media_probe = asdict(profile)
+        else:
+            media_probe = vars(profile)
         asset = MediaAsset(
             asset_id=asset_id, storage_ref=str(getattr(artifact, "path", "")),
             sha256=str(getattr(artifact, "sha256", "")),
