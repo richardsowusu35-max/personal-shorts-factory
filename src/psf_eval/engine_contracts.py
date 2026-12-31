@@ -15,6 +15,8 @@ from typing import Mapping, Protocol, Sequence
 class JobState(str, Enum):
     QUEUED = "queued"
     RUNNING = "running"
+    PAUSED = "paused"
+    STOPPED = "stopped"
     COMPLETED = "completed"
     FAILED = "failed"
     CANCELLED = "cancelled"
@@ -24,7 +26,9 @@ class JobState(str, Enum):
 _ALLOWED_TRANSITIONS = {
     JobState.UNKNOWN: set(JobState),
     JobState.QUEUED: {JobState.QUEUED, JobState.RUNNING, JobState.FAILED, JobState.CANCELLED, JobState.UNKNOWN},
-    JobState.RUNNING: {JobState.RUNNING, JobState.COMPLETED, JobState.FAILED, JobState.CANCELLED, JobState.UNKNOWN},
+    JobState.RUNNING: {JobState.RUNNING, JobState.PAUSED, JobState.STOPPED, JobState.COMPLETED, JobState.FAILED, JobState.CANCELLED, JobState.UNKNOWN},
+    JobState.PAUSED: {JobState.PAUSED, JobState.RUNNING, JobState.STOPPED, JobState.CANCELLED, JobState.UNKNOWN},
+    JobState.STOPPED: {JobState.STOPPED},
     JobState.COMPLETED: {JobState.COMPLETED},
     JobState.FAILED: {JobState.FAILED},
     JobState.CANCELLED: {JobState.CANCELLED},
@@ -89,6 +93,7 @@ class CandidateClip:
     score: float | None = None
     score_scale: str | None = None
     transcript_ref: str | None = None
+    engine_clip_index: int | None = None
 
 
 @dataclass(frozen=True)
