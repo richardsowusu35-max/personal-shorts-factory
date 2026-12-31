@@ -82,3 +82,8 @@ Defer campaign-level complexity if the first pilot cannot demonstrate repeated u
 ## Mission 028 implementation note
 
 `SQLiteCampaignWorkspace` shares the existing file-backed SQLite database with `SQLiteAssetRegistry` and `SQLiteJobStore`. It persists campaign briefs, ordered source references, job attachments, clip candidates, review outcomes/notes and append-only campaign events. The manifest joins source hashes, job snapshots, clip records and campaign state. Creation validates registered source assets and matching rights record IDs; clip insertion validates timecodes against the source's probed duration and selected platform scope. Campaign approval requires every registered clip to be human-approved. Internal delivery authorization requires an explicit authorization reference and does not authorize platform publication. This is single-node pilot persistence; no web UI, distributed queue or multi-user production deployment is claimed.
+
+
+## Mission 029 implementation note
+
+`CampaignBatchPlanner` persists a plan and one task per registered source in the campaign's SQLite database. It verifies the campaign is ready/processing, checks rights-reference consistency, re-hashes each source and checks byte size against the asset registry, requires probed duration, and enforces OpenShorts target-clip and duration bounds. Plan IDs are idempotent only when the full plan payload matches. The planner does not submit jobs or make a live-engine claim.
