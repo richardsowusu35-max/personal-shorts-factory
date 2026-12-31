@@ -9,10 +9,11 @@ from __future__ import annotations
 import csv
 from dataclasses import dataclass
 import hashlib
+import io
 import math
 from pathlib import Path
 
-from .growth_store import MetricsSnapshot, GrowthStoreError
+from .growth_store import MetricsSnapshot
 
 
 class GrowthCSVError(ValueError):
@@ -82,7 +83,7 @@ def parse_metrics_csv(
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
         raise GrowthCSVError("analytics CSV must be UTF-8 encoded") from exc
-    reader = csv.DictReader(text.splitlines())
+    reader = csv.DictReader(io.StringIO(text, newline=""))
     headers = reader.fieldnames or []
     if len(headers) != len(set(headers)):
         raise GrowthCSVError("CSV contains duplicate column headers")
