@@ -109,3 +109,8 @@ def test_media_stage_adapter_protocol_has_a_fake_implementation():
     assert completed.state == "succeeded"
     assert completed.output_asset_ids == ("derived-001",)
     assert adapter.cancel(submitted).state == "cancelled"
+
+def test_media_profile_rejects_noninteger_dimensions_and_audio_metadata():
+    errors = validate_media_profile(profile(width="1920", audio_channels=True))
+    assert any("width must be a positive integer" in error for error in errors)
+    assert any("audio_channels must be a positive integer" in error for error in errors)
