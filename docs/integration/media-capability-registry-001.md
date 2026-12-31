@@ -72,3 +72,8 @@ Use the same rights-cleared fixture and matched controls. Different source clips
 ## Stop conditions
 
 Do not route to a capability when its version/licence is unknown, rights do not cover the transformation, formats are unsupported, compute budget is exceeded, or a prior stage has not passed validation. Process exit status alone never promotes an output.
+
+
+## Executable contract location
+
+Initial Python contracts and validation functions: `src/psf_eval/media_contracts.py`. Regression coverage: `tests/test_media_contracts.py`. The registry in this document remains a candidate inventory; the Python records are not yet backed by a persistent database or live engine discovery.
