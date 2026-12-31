@@ -57,3 +57,8 @@ A versioned ProcessingPlan and execution manifest containing source/rights refer
 ## Stop conditions
 
 Stop on unclear rights, missing provenance, unsupported formats, unknown model terms, path/credential security issues, resource-budget breach, unvalidated stage output, unacceptable semantic changes, failed decode or missing human approval.
+
+
+## Multi-engine cooperation
+
+Read [ADR-003](../../docs/architecture/ADR-003-cooperative-media-production-system.md) and load engine-cooperation when more than one engine is involved. Route one primary clipper per editorial task; use restoration, interpolation, animation and generative workers only as explicit optional stages. Verify each graph edge's codec, geometry, timing, colour/HDR, audio, API, rights and security compatibility before execution. Do not assume MP4-to-MP4 means interoperable.
