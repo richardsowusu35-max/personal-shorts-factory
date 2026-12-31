@@ -67,3 +67,16 @@ All additional tools remain candidates until isolated execution, licence/securit
 ### Executable media contracts
 
 The first versioned asset/graph contract implementation is in `src/psf_eval/media_contracts.py`, with tests in `tests/test_media_contracts.py`. It defines media assets, capability records, processing plans/stages, run records, derived-asset lineage and quality assessments. These are metadata contracts, not a connected media storage service or execution scheduler.
+
+
+## External engineering and media skill libraries
+
+PSF selectively adapts practices from established agent skill repositories rather than installing entire collections. The current intake covers Superpowers, ECC, Matt Pocock's engineering skills, Anthropic's skills examples, VideoDB skills, MediaSkills and a video-editing skill collection.
+
+- [External Skill Library Intake 001](docs/research/external-skill-library-intake-001.md)
+- [Skill source adoption procedure](engineering/skills/skill-source-adoption/SKILL.md)
+- [Reference film analysis](engineering/skills/reference-film-analysis/SKILL.md)
+- [B-roll provenance](engineering/skills/broll-provenance/SKILL.md)
+- [Media command library](engineering/skills/media-command-library/SKILL.md)
+
+No hosted media service, external SDK, script bundle, model or new production engine was installed as part of this research. Every candidate remains subject to licence, security, compatibility and quality evaluation.
