@@ -18,7 +18,7 @@ def setup(tmp_path):
 
 def experiment():
     return GrowthExperiment("exp-1","Opening test","A clearer opening improves qualified watch time",
-        "new creators","youtube_shorts","talking-head-30s","improve retention",NOW)
+        "new creators",GrowthPlatform.YOUTUBE_SHORTS,"talking-head-30s","improve retention",NOW)
 
 
 def variant(approved_by="editor-1", variant_id="v1", role="control"):
