@@ -40,6 +40,9 @@ Load only the skills relevant to the task; do not invoke every skill for every c
 - Before milestones or when project health is uncertain: repository-audit (read-only).
 - Adding, revising or retiring skills: skill-evaluation.
 - External repository/package/model selection: open-source-intelligence, supply-chain-security.
+- OpenShorts execution/API/MCP: openshorts-engine-adapter; read the native skill and API reference at the pinned fork SHA.
+- ClippyMe execution/reliability patterns: clippyme-engine-adapter; validate preflight, checkpoint, retry, recovery and output QA claims with tests.
+- Comparing moment detection across engines: highlight-engine-benchmark; retain candidate pools and human-rated evidence.
 - Cross-boundary or difficult-to-reverse decisions: engineering-council.
 - New interfaces or behavior: test-design-and-contracts, media-pipeline-tdd.
 - Multi-stage media job execution: media-workflow-execution plus relevant specialist skills.
