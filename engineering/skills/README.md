@@ -153,3 +153,8 @@ See [Audience Growth Source Adoption 001](../../docs/research/audience-growth-so
 ## Growth experiment persistence
 
 Use psf_eval.growth_store.SQLiteGrowthStore to persist experiment hypotheses, approved hook variants, per-platform post records and append-only analytics snapshots. Every metric snapshot must retain capture time, post age, source type and source reference. Human approval is required before a post can be recorded. SQLite is local/single-node only; do not store OAuth secrets or cookies. See ADR-005.
+
+
+## First-party analytics ingestion
+
+Use first-party-analytics-ingestion and psf_eval.growth_csv.parse_metrics_csv for owner-authorized CSV exports. Require explicit mappings, preserve the export hash and row provenance, and keep blank cells missing. Persist normalized snapshots through psf_eval.growth_store.SQLiteGrowthStore. This parser is not a platform API connector.
