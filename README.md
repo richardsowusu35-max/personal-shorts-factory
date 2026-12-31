@@ -118,3 +118,13 @@ The inspector invokes FFprobe read-only, stores the source SHA-256 and byte size
 - [Live media workflow source adoption](docs/research/live-media-workflow-source-adoption-001.md)
 - [Mission 010 verification and limitations](docs/testing/mission-010-live-inspection.md)
 - FFprobe inspector and generated-media test are committed; the first CI run preceded the new integration test, so execution of that fixture remains unverified.
+
+
+## Complete production architecture
+
+- [ADR-004: Complete PSF Production Architecture](docs/architecture/ADR-004-complete-production-architecture.md)
+- [Build Roadmap 001](docs/architecture/BUILD-ROADMAP-001.md)
+- [Runtime lifecycle and event contracts](src/psf_eval/runtime_contracts.py)
+- [Runtime contract tests](tests/test_runtime_contracts.py)
+
+PSF's target is a modular production control plane with isolated CPU/GPU/live workers, durable job/event state, immutable asset lineage, independent QA and human release. The roadmap deliberately starts with a private single-worker vertical slice before distributed infrastructure.
