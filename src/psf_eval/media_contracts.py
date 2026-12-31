@@ -6,8 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from pathlib import PurePosixPath
-from typing import Mapping, Sequence
+from typing import Mapping
 
 from .engine_contracts import _is_sha256
 
@@ -69,6 +68,7 @@ class ProcessingStage:
     capability_id: str
     input_asset_ids: tuple[str, ...]
     depends_on: tuple[str, ...] = ()
+    output_asset_ids: tuple[str, ...] = ()
     parameters: Mapping[str, object] = field(default_factory=dict)
     bypass_reason: str | None = None
     timeout_seconds: int = 3600
@@ -173,6 +173,13 @@ def validate_processing_plan(
     if len(stage_ids) != len(set(stage_ids)):
         errors.append("stage_id values must be unique")
     stage_map = {stage.stage_id: stage for stage in plan.stages}
+    producers: dict[str, str] = {}
+    for stage in plan.stages:
+        for output_id in stage.output_asset_ids:
+            if output_id in assets or output_id in producers:
+                errors.append(f"stage {stage.stage_id}: duplicate output asset id {output_id!r}")
+            producers[output_id] = stage.stage_id
+
     for stage in plan.stages:
         if not _nonblank(stage.stage_id):
             errors.append("stage_id is required")
@@ -184,17 +191,17 @@ def validate_processing_plan(
             cap = capabilities[stage.capability_id]
             if cap.evidence_state not in {EvidenceState.CONTRACT_PASSED, EvidenceState.QUALITY_PASSED, EvidenceState.APPROVED}:
                 errors.append(f"stage {stage.stage_id}: capability has not passed contract verification")
-        for asset_id in stage.input_asset_ids:
-            if asset_id not in assets and not any(
-                asset_id in prior_stage.output_asset_ids for prior_stage in ()
-            ):
-                # Produced asset IDs are declared at runtime, so plan inputs must be registered assets.
-                errors.append(f"stage {stage.stage_id}: input asset {asset_id!r} is not registered")
         for dependency in stage.depends_on:
             if dependency not in stage_map:
                 errors.append(f"stage {stage.stage_id}: unknown dependency {dependency!r}")
             if dependency == stage.stage_id:
                 errors.append(f"stage {stage.stage_id}: stage cannot depend on itself")
+        for asset_id in stage.input_asset_ids:
+            producer = producers.get(asset_id)
+            if asset_id not in assets and producer is None:
+                errors.append(f"stage {stage.stage_id}: input asset {asset_id!r} is neither registered nor produced by this plan")
+            elif producer is not None and producer not in stage.depends_on:
+                errors.append(f"stage {stage.stage_id}: producer {producer!r} must be an explicit dependency for input {asset_id!r}")
 
     # Detect dependency cycles with depth-first traversal.
     visiting: set[str] = set()
