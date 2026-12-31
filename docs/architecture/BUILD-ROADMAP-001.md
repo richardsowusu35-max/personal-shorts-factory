@@ -181,3 +181,16 @@ Added src/psf_eval/ultra_pro.py, acceptance tests, ADR-008 and the ultra-pro-pro
 - **M041:** private campaign export acceptance; only outputs passing the versioned Ultra Pro profile may be labelled Ultra Pro.
 
 M036 is an additional quality-control workstream. It does not mark the earlier live-engine, artifact-recovery, render-matrix or review milestones complete.
+
+
+## Mission 037 — defect-driven Ultra Pro finishing graph planner
+
+Implemented `src/psf_eval/finishing_graph.py`, `tests/test_finishing_graph.py`, ADR-009 and the `finishing-graph-planning` skill. The planner maps confirmed source defects to narrowly scoped operations; requires confidence and diagnostic evidence; checks source SHA-256 and rights continuity; requires a matching registered worker capability at contract-passed, quality-passed or approved state; preserves operator exclusions; and emits deterministic ordered nodes with explicit input/output asset IDs, dependencies, parameter digests, diagnostic references and graph digest. Unconfirmed defects are bypassed; clean sources receive no enhancement. No media worker is executed in M037.
+
+### Remaining Ultra Pro missions
+
+- **M038:** benchmark and implement specialist audio, caption and picture finishing workers.
+- **M039:** independent per-stage QA reports, defect annotations and human review workspace.
+- **M040:** matched-source professional benchmark and complete Ultra Pro campaign pilot.
+
+M037 is a planning contract, not a renderer, job scheduler or quality certification.
