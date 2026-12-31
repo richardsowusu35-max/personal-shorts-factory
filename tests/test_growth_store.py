@@ -73,7 +73,7 @@ def test_post_requires_variant_from_same_experiment(tmp_path):
     store.create_experiment(experiment())
     store.add_variant(variant())
     invalid=GrowthPostRecord("post-1","other-exp","v1",GrowthPlatform.YOUTUBE_SHORTS,
-        "acct",None,NOW,"talking-head-30s",MEDIA_HASH,"published",NOW)
+        "acct","yt-post-invalid",NOW,"talking-head-30s",MEDIA_HASH,"published",NOW)
     with pytest.raises(GrowthStoreError,match="specified experiment"):
         store.record_post(invalid)
 
