@@ -148,3 +148,8 @@ Use `psf_eval.job_store.SQLiteJobStore` for local/single-node pilot persistence 
 | [Platform-native distribution](platform-native-distribution/SKILL.md) | Packaging approved clips for Shorts, Reels, TikTok and other destinations | Per-platform post package and analytics plan |
 
 See [Audience Growth Source Adoption 001](../../docs/research/audience-growth-source-adoption-001.md). Growth intelligence is a separate feedback loop: research demand → select a content angle → design hooks → produce and review → human-approved distribution → measure outcomes → update the next hypothesis. It does not guarantee virality or authorize automatic publishing.
+
+
+## Growth experiment persistence
+
+Use psf_eval.growth_store.SQLiteGrowthStore to persist experiment hypotheses, approved hook variants, per-platform post records and append-only analytics snapshots. Every metric snapshot must retain capture time, post age, source type and source reference. Human approval is required before a post can be recorded. SQLite is local/single-node only; do not store OAuth secrets or cookies. See ADR-005.
