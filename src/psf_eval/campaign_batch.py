@@ -174,6 +174,9 @@ class CampaignBatchPlanner:
                         (task.task_id, plan_id, task.source_asset_id, task.status,
                          json.dumps(asdict(task), sort_keys=True, separators=(",", ":"))),
                     )
+                self.workspace._append_event(db, campaign_id, "campaign_batch_planned",
+                    occurred_at=plan.created_at,
+                    payload={"plan_id": plan_id, "task_count": len(plan.tasks)})
                 db.commit()
             except sqlite3.IntegrityError as exc:
                 db.rollback()
