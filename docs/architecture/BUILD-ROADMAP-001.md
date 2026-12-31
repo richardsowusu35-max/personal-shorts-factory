@@ -80,3 +80,16 @@ Added three cooperating skills and the `psf_eval.growth_intelligence` contract m
 - hook variants with visual, verbal and text layers, fidelity/payoff gates;
 - platform-native post packaging and separate analytics records.
 Source adoption report evaluates ScrapeCreators, Vyral Content Skills, OpenShortForm and Viral Camp. No paid API, scraper, social account or publisher was connected. CI passed: unit workflow 125 passed/7 skipped and FFmpeg-enabled workflow 132 passed. Next: build first-party post/experiment persistence and ingest authorized platform analytics exports.
+
+
+## Mission 019 — persistent growth experiment and analytics store
+
+Added src/psf_eval/growth_store.py and tests. The SQLite pilot persists experiment hypotheses, control/treatment variants, approved per-platform post records and append-only analytics snapshots with elapsed post age and source provenance. It enforces human approval, platform/format consistency, timezone-aware timestamps and idempotent observations. See ADR-005. No platform account, analytics API, scraper or publisher is connected. CI verification pending at commit time.
+
+## Next growth milestones
+
+- Mission 020: official first-party analytics import adapters (CSV first, then approved APIs), metric dictionaries and data-quality checks.
+- Mission 021: audience comment/topic evidence store, trend freshness/decay model and source-linked research briefs.
+- Mission 022: controlled hook experiment analysis with exposure-aware comparisons, confidence/uncertainty and repeated-test promotion rules.
+- Mission 023: operator growth dashboard and human review workflow.
+- Mission 024: optional authorized distribution adapters after platform policy, rights, account authorization, idempotency and human release checks. Publishing remains disabled until separately approved.
