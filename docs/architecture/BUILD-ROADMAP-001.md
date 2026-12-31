@@ -11,7 +11,7 @@
 | 010 | FFprobe source inspector | Real generated fixture inspected by CI; malformed inputs fail safely |
 | 011 | FFmpeg execution worker | Real transcode, progress parsing, cancellation/timeout, output probe + full decode, immutable source | **Implemented; FFmpeg-enabled CI passed 89 tests** |
 | 012 | Durable job/event runtime | Persisted state machine, ordered events, idempotency, restart recovery tests | **Local SQLite pilot implemented; 97-test FFmpeg-enabled CI passed. PostgreSQL/broker/scheduler remain.** |
-| 013 | Local private vertical slice | Authorized source -> inspect -> transcode -> artifact manifest -> private preview |
+| 013 | Local private vertical slice | Authorized source -> inspect -> transcode -> artifact manifest -> private preview | **Implemented; CI verification pending** |
 | 014 | Primary editorial adapter (OpenShorts) | Async submit/poll/cancel, candidate normalization, rights gate, fixture end-to-end |
 | 015 | Transcription + highlight evaluation | Word timing, transcript provenance, human-labelled benchmark and selection quality |
 | 016 | Reframe/caption production | Vertical crop, speaker tracking, captions, timing and readable-output QA |
@@ -57,3 +57,8 @@ Workstreams may proceed in parallel once interfaces are stable. Integration occu
 
 ## Performance and cost gates
 Measure wall time, CPU, peak memory, VRAM, temporary disk, output size, queue wait, retries and cost per approved minute. Do not state an SLA or production throughput before representative workload measurements.
+
+
+## Mission 013 implementation note
+
+`src/psf_eval/private_workflow.py` now connects rights preflight, the SQLite event journal, measured FFmpeg progress, independent media validation and a private provenance manifest. Successful jobs stop at `review_required`; they are not auto-approved, completed or published. Integration tests cover the real FFmpeg path, rights denial and cancellation persistence. This remains a local single-worker vertical slice; it is not a distributed scheduler or production deployment.
