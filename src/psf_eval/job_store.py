@@ -31,6 +31,8 @@ class SQLiteJobStore:
     def __init__(self, database_path: str | Path, timeout_seconds: float = 10.0) -> None:
         self.database_path = str(database_path)
         self.timeout_seconds = timeout_seconds
+        if self.database_path == ":memory:":
+            raise ValueError("use a file-backed SQLite database for durable job state")
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
         if self.database_path != ":memory:":
