@@ -80,3 +80,13 @@ PSF selectively adapts practices from established agent skill repositories rathe
 - [Media command library](engineering/skills/media-command-library/SKILL.md)
 
 No hosted media service, external SDK, script bundle, model or new production engine was installed as part of this research. Every candidate remains subject to licence, security, compatibility and quality evaluation.
+
+
+## Cooperative media production
+
+The forks and specialist engines are designed to cooperate through typed assets, adapters and a gated processing DAG—not by merging applications or chaining every engine. The production architecture covers editorial clipping, HD/4K/8K delivery, defect-specific restoration, motion, 2D/3D animation, generative treatments, compositing, sound and mastering.
+
+- [ADR-003: Cooperative Multi-Engine Media Production System](docs/architecture/ADR-003-cooperative-media-production-system.md)
+- [Engine cooperation skill](engineering/skills/engine-cooperation/SKILL.md)
+
+This is an architecture and skills milestone. The adapters, restoration workers and animation workers still require isolated execution and acceptance tests before production use.
