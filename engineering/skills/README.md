@@ -200,3 +200,12 @@ Use `psf_eval.campaign_batch_executor.CampaignBatchExecutor` only after the camp
 | [Ultra Pro production](ultra-pro-production/SKILL.md) | Every professional campaign clip and finishing/release decision | Finishing graph, provenance, seven-dimension evidence scorecard, defect report and human decision |
 
 The psf_eval.ultra_pro module defines versioned production profile and quality-gate contracts. It does not render, measure subjective quality automatically or certify broadcast compliance. See [ADR-008](../../docs/architecture/ADR-008-ultra-pro-production-standard.md).
+
+
+## Finishing graph planning
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Finishing graph planning](finishing-graph-planning/SKILL.md) | Translating source diagnostics into a finishing sequence | Ordered graph or blockers, selected/bypassed/rejected operations, capability evidence and provenance |
+
+Use with source-visual-diagnostics, visual-quality-orchestration and ultra-pro-production. The planner is policy/contract logic only; workers and independent output QA remain separate.
