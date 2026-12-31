@@ -82,6 +82,8 @@ def test_post_platform_and_format_must_match_experiment(tmp_path):
     store=setup(tmp_path)
     store.create_experiment(experiment())
     store.add_variant(variant())
+    store.set_experiment_status("exp-1","ready")
+    store.set_experiment_status("exp-1","running")
     invalid=GrowthPostRecord("post-1","exp-1","v1",GrowthPlatform.TIKTOK,
         "acct",None,NOW,"talking-head-30s",MEDIA_HASH,"published",NOW)
     with pytest.raises(GrowthStoreError,match="platform and format"):
@@ -110,7 +112,7 @@ def test_metrics_require_source_and_valid_values(tmp_path):
 
 def test_metrics_foreign_key_requires_existing_post(tmp_path):
     store=setup(tmp_path)
-    with pytest.raises(GrowthStoreError,match="duplicate snapshot"):
+    with pytest.raises(GrowthStoreError,match="existing post"):
         store.record_metrics(snapshot())
 
 
