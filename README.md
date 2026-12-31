@@ -219,3 +219,13 @@ PSF now includes an Agent Reach source-adoption assessment and a portable resear
 - [ADR-006: Agent Reach Research Connector](docs/architecture/ADR-006-agent-reach-research-connector.md)
 - [Agent Reach Source Adoption 001](docs/research/agent-reach-source-adoption-001.md)
 - [Agent Reach Research Intelligence skill](engineering/skills/agent-reach-research-intelligence/SKILL.md)
+
+
+## Campaign clipping operations — Mission 027
+
+- [ADR-007: Campaign clipping and delivery](docs/architecture/ADR-007-campaign-clipping-and-delivery.md)
+- [Campaign contracts](src/psf_eval/campaigns.py)
+- [Campaign contract tests](tests/test_campaigns.py)
+- [Campaign clipping operations skill](engineering/skills/campaign-clipping-operations/SKILL.md)
+
+Campaigns now have explicit contracts for objective, audience, message, CTA, rights-cleared source assets, selected platforms, platform-specific clip profiles, source timecodes, hook layers, context/fidelity checks and human approval. This is an orchestration foundation. It does not yet batch-run OpenShorts, create platform renders, operate a review UI or publish. See ADR-007 for the staged delivery plan.
