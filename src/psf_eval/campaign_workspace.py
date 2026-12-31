@@ -141,6 +141,22 @@ class SQLiteCampaignWorkspace:
             if "review_notes" not in columns:
                 db.execute("ALTER TABLE campaign_clips ADD COLUMN review_notes TEXT NOT NULL DEFAULT ''")
 
+    @staticmethod
+    def _append_event(db: sqlite3.Connection, campaign_id: str, event_type: str, *,
+                      occurred_at: str, payload: dict[str, Any],
+                      actor_id: str | None = None) -> None:
+        sequence = db.execute(
+            "SELECT COALESCE(MAX(sequence),0)+1 AS next FROM campaign_events WHERE campaign_id=?",
+            (campaign_id,)
+        ).fetchone()["next"]
+        db.execute(
+            """INSERT INTO campaign_events
+            (event_id,campaign_id,sequence,event_type,occurred_at,actor_id,payload_json)
+            VALUES (?,?,?,?,?,?,?)""",
+            (f"{campaign_id}:event:{sequence}", campaign_id, sequence, event_type,
+             occurred_at, actor_id, json.dumps(payload, sort_keys=True, separators=(",", ":"))),
+        )
+
     def create_campaign(self, brief: CampaignBrief, *, created_at: str | None = None) -> bool:
         created_at = created_at or _now()
         records = {asset_id: self.asset_registry.get(asset_id) for asset_id in brief.source_asset_ids}
@@ -211,10 +227,14 @@ class SQLiteCampaignWorkspace:
         with self._connect() as db:
             try:
                 db.execute("BEGIN IMMEDIATE")
+                timestamp = created_at or _now()
                 cursor = db.execute(
                     "INSERT OR IGNORE INTO campaign_jobs(campaign_id,job_id,purpose,created_at) VALUES (?,?,?,?)",
-                    (campaign_id, job_id, purpose, created_at or _now()),
+                    (campaign_id, job_id, purpose, timestamp),
                 )
+                if cursor.rowcount == 1:
+                    self._append_event(db, campaign_id, "campaign_job_attached",
+                        occurred_at=timestamp, payload={"job_id": job_id, "purpose": purpose})
                 db.commit()
                 return cursor.rowcount == 1
             except sqlite3.IntegrityError as exc:
@@ -260,6 +280,9 @@ class SQLiteCampaignWorkspace:
                     (clip.campaign_id, clip.clip_id, clip.source_asset_id,
                      clip.state.value, payload, created_at, created_at),
                 )
+                self._append_event(db, clip.campaign_id, "campaign_clip_added",
+                    occurred_at=created_at, payload={"clip_id": clip.clip_id,
+                    "source_asset_id": clip.source_asset_id})
                 db.commit()
                 return True
             except sqlite3.IntegrityError as exc:
@@ -304,6 +327,9 @@ class SQLiteCampaignWorkspace:
                     (outcome.value, json.dumps(_json_value(reviewed), sort_keys=True, separators=(",", ":")),
                      reviewed_at, notes, campaign_id, clip_id),
                 )
+                self._append_event(db, campaign_id, "campaign_clip_reviewed",
+                    occurred_at=reviewed_at, actor_id=reviewer_id,
+                    payload={"clip_id": clip_id, "outcome": outcome.value, "notes": notes})
                 db.commit()
                 return reviewed
             except Exception:
