@@ -128,3 +128,11 @@ The inspector invokes FFprobe read-only, stores the source SHA-256 and byte size
 - [Runtime contract tests](tests/test_runtime_contracts.py)
 
 PSF's target is a modular production control plane with isolated CPU/GPU/live workers, durable job/event state, immutable asset lineage, independent QA and human release. The roadmap deliberately starts with a private single-worker vertical slice before distributed infrastructure.
+
+
+### Mission 011 — bounded FFmpeg worker (verification in progress)
+
+- [FFmpeg transcode worker](src/psf_eval/ffmpeg_worker.py)
+- [FFmpeg worker integration tests](tests/test_ffmpeg_worker.py)
+
+The worker writes to a unique partial file, reports FFmpeg progress, enforces a timeout/cancellation event, independently probes and fully decodes the output, checks source hash stability and atomically promotes a validated artifact. The FFmpeg-enabled CI run is pending; do not treat this as production-approved until that run passes and failure/cancellation paths are further exercised.
