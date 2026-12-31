@@ -99,3 +99,20 @@ Added src/psf_eval/growth_store.py, tests, and src/psf_eval/growth_csv.py. The S
 ## Mission 026 — cross-platform research intelligence connector
 
 Reviewed Panniantong/Agent-Reach at commit 6b0b283ef90c6078ba1e49d84bfd8b1b24b05722. Adapted its source-routing and evidence-gathering patterns into ADR-006 and the agent-reach-research-intelligence skill. Scope includes public web, video transcripts, community discussions, creator examples and GitHub engineering research. Upstream documentation contains a browser-session import inconsistency; PSF prohibits cookie import regardless. Runtime installation, authenticated channels and hosted-service use are deferred pending security, licence, policy and compatibility gates. No live channel test or audience lift is claimed.
+
+
+## Mission 027 — campaign clipping architecture and contracts
+
+Added `src/psf_eval/campaigns.py` with campaign brief, objective/state, per-platform clip profile and clip-candidate contracts. Validation enforces known source assets and rights records, unique platform/source declarations, finite in/out points within source duration, selected destination scope, explicit hook layers, source fidelity, context review and human reviewer identity for approved clips. Added tests, ADR-007 and campaign-clipping-operations skill. This is the campaign control contract, not yet a batch execution engine or UI.
+
+### Campaign delivery sequence
+
+- **M027:** campaign brief, platform clip profiles and candidate contracts — implemented; CI pending.
+- **M028:** campaign workspace/manifest joining asset registry, rights and job records.
+- **M029:** campaign batch planner and editorial candidate queue; one source to multiple reviewed clips.
+- **M030:** platform-specific render matrix and export manifests.
+- **M031:** review/approval workspace and campaign brand/factual QA.
+- **M032:** official first-party analytics adapters or owner-provided exports and campaign report.
+- **M033:** controlled scheduling/distribution only after policy, OAuth scopes, idempotency, platform receipts and explicit operator authorization.
+
+First pilot acceptance: one campaign, authorized source media, five timecoded candidates, alternative source-faithful hooks, one platform profile, private verified exports, human decisions and a complete provenance manifest. No automatic public publishing.
