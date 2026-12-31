@@ -444,6 +444,36 @@ class SQLiteCampaignWorkspace:
                 "SELECT sequence,event_type,occurred_at,actor_id,payload_json FROM campaign_events WHERE campaign_id=? ORDER BY sequence",
                 (campaign_id,),
             ).fetchall()
+            table_names = {row["name"] for row in db.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            )}
+            batches = []
+            if "campaign_batch_plans" in table_names and "campaign_batch_tasks" in table_names:
+                task_columns = {row["name"] for row in db.execute("PRAGMA table_info(campaign_batch_tasks)")}
+                optional_columns = ["local_job_id", "engine_job_id", "diagnostic", "submitted_at"]
+                selected_optional = [name for name in optional_columns if name in task_columns]
+                task_select = ", ".join(["task_id", "source_asset_id", "status", "task_json"] + selected_optional)
+                plan_rows = db.execute(
+                    "SELECT plan_id,state,created_at FROM campaign_batch_plans WHERE campaign_id=? ORDER BY created_at,plan_id",
+                    (campaign_id,)
+                ).fetchall()
+                for plan_row in plan_rows:
+                    task_rows = db.execute(
+                        f"SELECT {task_select} FROM campaign_batch_tasks WHERE plan_id=? ORDER BY task_id",
+                        (plan_row["plan_id"],)
+                    ).fetchall()
+                    plan_tasks = []
+                    for task_row in task_rows:
+                        task_data = json.loads(task_row["task_json"])
+                        task_data.pop("source_path", None)
+                        task_view = {"task": task_data, "task_id": task_row["task_id"],
+                                     "source_asset_id": task_row["source_asset_id"],
+                                     "status": task_row["status"]}
+                        for name in selected_optional:
+                            task_view[name] = task_row[name]
+                        plan_tasks.append(task_view)
+                    batches.append({"plan_id": plan_row["plan_id"], "state": plan_row["state"],
+                                    "created_at": plan_row["created_at"], "tasks": plan_tasks})
         return {
             "schema_version": "1.0",
             "campaign": {
