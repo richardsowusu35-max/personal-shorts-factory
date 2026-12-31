@@ -1,6 +1,6 @@
 # Mission 019 — Persistent Growth Experiment and Analytics Store
 
-**Status:** Implementation committed; CI verification pending  
+**Status:** Implemented; unit and FFmpeg-enabled CI passed  
 **Branch:** mission-001/integration-foundation
 
 ## Purpose
@@ -9,6 +9,8 @@ Turn the existing growth-intelligence scoring contracts and three growth skills 
 ## Added
 - src/psf_eval/growth_store.py
 - tests/test_growth_store.py
+- src/psf_eval/growth_csv.py and tests/test_growth_csv.py
+- engineering/skills/first-party-analytics-ingestion/SKILL.md
 - docs/architecture/ADR-005-growth-intelligence-and-distribution.md
 
 ## Data model
@@ -29,7 +31,12 @@ Turn the existing growth-intelligence scoring contracts and three growth skills 
 - SQLite is a single-node pilot repository; PostgreSQL is a later migration.
 
 ## Tests
-Ten tests cover restart persistence, approval gates, experiment/variant consistency, platform/format consistency, append-only idempotency, metric validation, foreign keys, lifecycle transitions, hook-layer completeness and timezone validation.
+Ten store tests cover restart persistence, approval gates, experiment/variant consistency, platform/format consistency, append-only idempotency, metric validation, foreign keys, lifecycle transitions, hook-layer completeness and timezone validation. Eight CSV tests cover explicit mappings, missing-value preservation, malformed columns/rows, invalid metrics, file limits and timestamps.
+
+## CI evidence
+- Unit workflow #202: **135 passed, 7 skipped** (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52946124487).
+- FFmpeg-enabled workflow #32: **142 passed** with FFmpeg 8.0.1 and FFprobe installed (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52946124517).
+- The initial run found a fixture/type mismatch and a diagnostic assertion mismatch; both were corrected before the successful run.
 
 ## Not yet proven
-No real platform analytics export has been ingested; no platform account is connected; no A/B audience experiment has run; no audience lift or viral result has been measured.
+No real platform analytics export has been ingested yet; the CSV normalizer and field-mapping contracts are implemented. No platform account is connected; no A/B audience experiment has run; no audience lift or viral result has been measured.
