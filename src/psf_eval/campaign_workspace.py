@@ -459,6 +459,7 @@ class SQLiteCampaignWorkspace:
                  "clip": json.loads(row["clip_json"]), "created_at": row["created_at"],
                  "updated_at": row["updated_at"], "review_notes": row["review_notes"]} for row in clips
             ],
+            "batches": batches,
             "events": [
                 {"sequence": row["sequence"], "event_type": row["event_type"],
                  "occurred_at": row["occurred_at"], "actor_id": row["actor_id"],
