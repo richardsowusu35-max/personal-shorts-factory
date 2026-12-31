@@ -136,3 +136,14 @@ PSF's target is a modular production control plane with isolated CPU/GPU/live wo
 - [FFmpeg worker integration tests](tests/test_ffmpeg_worker.py)
 
 The worker writes to a unique partial file, reports FFmpeg progress, enforces a timeout/cancellation event, independently probes and fully decodes the output, checks source hash stability and atomically promotes a validated artifact. The FFmpeg-enabled CI run is pending; do not treat this as production-approved until that run passes and failure/cancellation paths are further exercised.
+
+
+### Mission 012 — durable local job/event runtime
+
+- [Runtime lifecycle and event contracts](src/psf_eval/runtime_contracts.py)
+- [SQLite job/event store](src/psf_eval/job_store.py)
+- [Runtime contract tests](tests/test_runtime_contracts.py)
+- [Job-store tests](tests/test_job_store.py)
+- [Mission 012 verification report](docs/testing/mission-012-job-runtime.md)
+
+The file-backed SQLite pilot store persists ordered job events and snapshots transactionally, enforces legal lifecycle transitions and idempotency, and recovers state after reopening. CI: 92 unit tests passed with five FFmpeg-dependent skips; the dedicated FFmpeg-enabled suite passed all 97 tests. PostgreSQL, broker, scheduler, API and dashboard remain future stages.
