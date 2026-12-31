@@ -72,3 +72,11 @@ The OpenShorts REST adapter is implemented in `src/psf_eval/openshorts_adapter.p
 ## Mission 016 implementation note
 
 Added `SQLiteAssetRegistry` and tests. It stores source/derived asset metadata, hashes, rights references, job links and transformation lineage in the same SQLite database as the event journal. Registration re-hashes the file, rejects mismatched size/hash, requires an existing job, enforces parent-before-child lineage and rights continuity, and supports idempotent re-registration. This is a single-node persistence foundation, not a distributed production asset service. CI evidence pending.
+
+
+## Audience growth system — Mission 018 (foundation added)
+Added three cooperating skills and the `psf_eval.growth_intelligence` contract module:
+- audience/competitor outlier research using account-specific medians;
+- hook variants with visual, verbal and text layers, fidelity/payoff gates;
+- platform-native post packaging and separate analytics records.
+Source adoption report evaluates ScrapeCreators, Vyral Content Skills, OpenShortForm and Viral Camp. No paid API, scraper, social account or publisher was connected. CI evidence pending. Next: build first-party post/experiment persistence and ingest authorized platform analytics exports.
