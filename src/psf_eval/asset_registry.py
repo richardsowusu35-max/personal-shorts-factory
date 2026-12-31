@@ -5,7 +5,7 @@ verified metadata, hashes, rights references and parent/child provenance only.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import hashlib
 import json
 from pathlib import Path
@@ -205,6 +205,41 @@ class SQLiteAssetRegistry:
             except Exception:
                 db.rollback()
                 raise
+
+
+    def register_retrieved_artifact(self, artifact: object, *, asset_id: str,
+                                    source_asset_id: str, job_id: str,
+                                    rights_record_id: str, created_at: str,
+                                    capability_id: str = "openshorts-editorial",
+                                    transformation_id: str = "openshorts-clip-v1",
+                                    parameter_digest: str,
+                                    validation_record_id: str) -> bool:
+        """Register a successfully decoded OpenShorts artifact as a derived asset."""
+        if getattr(artifact, "decode_verified", False) is not True:
+            raise AssetRegistryError("artifact must pass independent full decode before registration")
+        inspection = getattr(artifact, "inspection", None)
+        profile = getattr(inspection, "profile", None)
+        if profile is None:
+            raise AssetRegistryError("artifact must include independent FFprobe inspection")
+        parent = self.get(source_asset_id)
+        if parent is None:
+            raise AssetRegistryError("source asset must be registered before its derived clip")
+        if parent.asset.rights_record_id != rights_record_id:
+            raise AssetRegistryError("derived artifact rights must match the registered source")
+        media_probe = asdict(profile) if hasattr(profile, "__dataclass_fields__") else dict(profile)
+        asset = MediaAsset(
+            asset_id=asset_id, storage_ref=str(getattr(artifact, "path", "")),
+            sha256=str(getattr(artifact, "sha256", "")),
+            byte_size=int(getattr(artifact, "byte_size", 0)),
+            media_probe=media_probe, rights_record_id=rights_record_id,
+            parent_asset_id=source_asset_id,
+            provenance_ref=f"openshorts://jobs/{getattr(artifact, 'engine_job_id', '')}/clips/{getattr(artifact, 'clip_index', '')}",
+        )
+        return self.register(
+            asset, job_id=job_id, role="derived-clip", created_at=created_at,
+            transformation_id=transformation_id, capability_id=capability_id,
+            parameter_digest=parameter_digest, validation_record_id=validation_record_id,
+        )
 
     def get(self, asset_id: str) -> AssetRecord | None:
         with self._connect() as db:
