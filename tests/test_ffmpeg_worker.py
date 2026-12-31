@@ -4,7 +4,7 @@ import threading
 
 import pytest
 
-from psf_eval.ffmpeg_worker import FFmpegWorkerError, FFmpegTranscodeWorker
+from psf_eval.ffmpeg_worker import FFmpegCancelled, FFmpegWorkerError, FFmpegTranscodeWorker
 
 
 pytestmark = pytest.mark.skipif(
@@ -64,3 +64,17 @@ def test_worker_rejects_missing_destination_directory(tmp_path):
     make_source(source)
     with pytest.raises(FFmpegWorkerError, match="parent directory"):
         FFmpegTranscodeWorker().transcode(source, tmp_path / "missing" / "out.mp4")
+
+
+def test_worker_honours_pre_requested_cancellation_and_cleans_partial(tmp_path):
+    source = tmp_path / "source.mp4"
+    output = tmp_path / "cancelled.mp4"
+    make_source(source)
+    cancel = threading.Event()
+    cancel.set()
+    with pytest.raises(FFmpegCancelled, match="cancelled"):
+        FFmpegTranscodeWorker(timeout_seconds=60).transcode(
+            source, output, cancel_event=cancel,
+        )
+    assert not output.exists()
+    assert not list(tmp_path.glob(".*.partial.mp4"))
