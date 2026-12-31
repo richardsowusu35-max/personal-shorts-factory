@@ -62,7 +62,8 @@ The objective is to improve the probability of audience fit and sustained viewer
 - metrics_snapshots: append-only time-stamped metric observations with elapsed post age, source type and source reference.
 - growth_intelligence.py: hook review rubric, same-cohort median analysis and outlier classification.
 - growth_store.py: local SQLite persistence and append-only snapshot repository.
-- Future: trend observations, comment/theme evidence, official analytics adapters, experiment analysis and operator dashboard.
+- growth_csv.py: explicit, provenance-preserving normalization of owner-supplied analytics CSV exports.
+- Future: trend observations, comment/theme evidence, official analytics API adapters, experiment analysis and operator dashboard.
 
 The first-party database stores account keys as local aliases, not passwords, cookies or OAuth secrets. Credentials belong in a secret manager. Raw exports and source evidence remain in controlled storage; the database stores provenance references.
 
