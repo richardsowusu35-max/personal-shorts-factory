@@ -67,3 +67,8 @@ Measure wall time, CPU, peak memory, VRAM, temporary disk, output size, queue wa
 ## Mission 014 implementation note
 
 The OpenShorts REST adapter is implemented in `src/psf_eval/openshorts_adapter.py`. It supports bounded local-file multipart submission, explicit rights confirmation, HTTPS for remote endpoints, async status normalization and candidate clip metadata validation. It has no publishing method and does not yet retrieve artifacts. Mocked HTTP contract tests are in `tests/test_openshorts_adapter.py`. The live self-hosted engine and quality gates remain outstanding.
+
+
+## Mission 016 implementation note
+
+Added `SQLiteAssetRegistry` and tests. It stores source/derived asset metadata, hashes, rights references, job links and transformation lineage in the same SQLite database as the event journal. Registration re-hashes the file, rejects mismatched size/hash, requires an existing job, enforces parent-before-child lineage and rights continuity, and supports idempotent re-registration. This is a single-node persistence foundation, not a distributed production asset service. CI evidence pending.
