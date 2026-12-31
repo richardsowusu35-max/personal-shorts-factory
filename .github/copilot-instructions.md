@@ -110,3 +110,6 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 
 
 - FFmpeg execution: use `psf_eval.ffmpeg_worker.FFmpegTranscodeWorker` only for bounded transcodes. Preserve source; use unique partial outputs; never shell-interpolate arguments; independently probe and fully decode; verify hashes; promote only validated artifacts. A CI pass is required before claiming execution reliability.
+
+
+- Durable local job state: use `psf_eval.job_store.SQLiteJobStore` only for local/single-node pilot use. Preserve append-only ordered events, transactionally update snapshots, enforce legal state transitions and idempotency, and never treat SQLite as a distributed queue. PostgreSQL, transactional outbox, broker and scheduler require separate implementation and verification.
