@@ -253,3 +253,13 @@ Mission 029 builds a deterministic, persisted request plan for each authorized c
 - [Batch executor tests](tests/test_campaign_batch_executor.py)
 
 Mission 030 submits persisted batch tasks through the existing OpenShorts adapter, after the campaign reaches processing and the operator confirms rights using the campaign's exact registered rights-record reference. Each accepted engine job receives a durable local PSF job record and is linked to the campaign. Task submission state and engine references are included in the campaign manifest and audit events; source filesystem paths are excluded from the public manifest view. Duplicate submission is suppressed. Failed submissions are recorded, and ambiguous remote acceptance is quarantined as submitted-unverified rather than blindly retried. No publisher is exposed. Unit CI: 187 passed, 7 FFmpeg-dependent skipped. FFmpeg-enabled CI: 194 passed with FFmpeg 8.0.1 and FFprobe. Tests use a fake OpenShorts adapter; a live self-hosted OpenShorts server has not yet been exercised.
+
+
+## Mission 036 — Ultra Pro production and finishing standard
+
+- [ADR-008: Ultra Pro production and finishing](docs/architecture/ADR-008-ultra-pro-production-standard.md)
+- [Ultra Pro quality-gate contracts](src/psf_eval/ultra_pro.py)
+- [Ultra Pro acceptance tests](tests/test_ultra_pro.py)
+- [Ultra Pro production skill](engineering/skills/ultra-pro-production/SKILL.md)
+
+Ultra Pro is a multidimensional, evidence-backed acceptance standard covering technical integrity, picture, audio, captions, editorial quality, brand compliance and accessibility. The new gate requires evidence for every dimension, independent full decode, source-fidelity confirmation, word-synchronized captions and human review. Blocker defects fail; major defects or missing evidence require review. A high score cannot compensate for a failed dimension. These are contracts and tests, not a claim that PSF already has a complete finishing renderer or perceptual QA engine.
