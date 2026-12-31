@@ -210,3 +210,12 @@ PSF now has a durable local record for growth hypotheses, control/treatment hook
 - [Analytics ingestion skill](engineering/skills/first-party-analytics-ingestion/SKILL.md)
 
 The importer uses explicit field mappings and preserves export hashes and row references. It parses owner-supplied exports only; it does not connect to social accounts or fetch data.
+
+
+## Cross-platform research intelligence
+
+PSF now includes an Agent Reach source-adoption assessment and a portable research skill. Agent Reach is an optional read-only research connector candidate for public web sources, video transcripts, community discussions, creator examples and GitHub engineering evidence. It is not installed or connected to PSF; browser/session and channel limitations are documented.
+
+- [ADR-006: Agent Reach Research Connector](docs/architecture/ADR-006-agent-reach-research-connector.md)
+- [Agent Reach Source Adoption 001](docs/research/agent-reach-source-adoption-001.md)
+- [Agent Reach Research Intelligence skill](engineering/skills/agent-reach-research-intelligence/SKILL.md)
