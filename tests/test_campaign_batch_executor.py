@@ -69,6 +69,11 @@ def test_submits_plan_and_records_durable_local_job_and_engine_reference(tmp_pat
     manifest = workspace.get_manifest("campaign-001")
     assert manifest["jobs"][0]["job_id"] == result[0].local_job_id
     assert executor.task_submissions("batch-001")[0].engine_job_id == "engine-job-001"
+    assert manifest["batches"][0]["tasks"][0]["engine_job_id"] == "engine-job-001"
+    assert "source_path" not in manifest["batches"][0]["tasks"][0]["task"]
+    event_types = [event["event_type"] for event in manifest["events"]]
+    assert "campaign_batch_planned" in event_types
+    assert "campaign_batch_task_updated" in event_types
 
 
 def test_submission_requires_explicit_rights_confirmation_and_evidence(tmp_path):
