@@ -77,3 +77,28 @@ Do not route to a capability when its version/licence is unknown, rights do not 
 ## Executable contract location
 
 Initial Python contracts and validation functions: `src/psf_eval/media_contracts.py`. Regression coverage: `tests/test_media_contracts.py`. The registry in this document remains a candidate inventory; the Python records are not yet backed by a persistent database or live engine discovery.
+
+
+## Cooperative integration policy (ADR-003)
+
+The user forks are complementary workers, not one mandatory serial pipeline:
+- OpenShorts: primary editorial candidate.
+- ClippyMe: secondary editorial worker and reliability reference; adopt only distinct, tested capabilities.
+- AI-Youtube-Shorts-Generator: offline highlight algorithm benchmark, not a production dependency by default.
+
+Select one primary clipper per task. A second clipper is a challenger or a separately declared stage, never an automatic second pass. This avoids duplicated transcription, altered crops, subtitle burn-in and compounded lossy encoding.
+
+Restoration and delivery candidates:
+- Real-ESRGAN: defect-specific spatial restoration/upscaling; model-specific validation.
+- Video2X: separate upscaling and interpolation paths; current upstream documents AGPL-3.0 and third-party components, so review obligations before redistribution/deployment.
+- BasicSR, VRT, ProPainter: research/model candidates, not drop-in production engines.
+- RIFE/FILM: optional interpolation, with temporal artifact and source/output time-map tests.
+- Gyroflow: conditional stabilization when suitable gyro/calibration evidence exists.
+- OpenToonz: 2D authoring/rendering.
+- Blender: 3D authoring, simulation, compositing and VFX.
+- ComfyUI: generative graph orchestration; every custom node, model and checkpoint needs independent review.
+- FFmpeg/FFprobe: media interchange, mastering and independent technical validation.
+
+See [ADR-003 Cooperative Media Production System](../architecture/ADR-003-cooperative-media-production-system.md) for the processing graphs, shared exchange contract, compatibility gates, 8K policy, animation branch, failure recovery and implementation order.
+
+No additional worker in this section is installed or production-approved by this documentation update.
