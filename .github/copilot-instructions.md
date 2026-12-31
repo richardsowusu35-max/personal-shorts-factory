@@ -102,3 +102,8 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 
 - Live media operations: load live-media-workflow for observable, resumable jobs. Use SVT Encore as a source for queue/worker/progress patterns and ClippyMe for checkpoint/recovery patterns, not as unreviewed dependencies. Emit only measured progress; persist state and idempotency; retry transient failures only; verify outputs independently before promotion.
 - Real media inspection: use `psf_eval.ffprobe_inspector.FFprobeInspector` for read-only FFprobe inspection. Preserve raw probe, source hash and byte size. Never infer metadata from filenames. Use the dedicated FFmpeg-enabled CI workflow to exercise real synthetic fixtures.
+
+
+- Complete system design: read docs/architecture/ADR-004-complete-production-architecture.md before changing control-plane boundaries or deployment assumptions. Follow docs/architecture/BUILD-ROADMAP-001.md; parallelize only workstreams with stable interfaces.
+- Runtime lifecycle/events: use psf_eval.runtime_contracts. Persist state before emitting events; enforce sequence/idempotency at the storage boundary; report only measured progress; never put credentials or private content in event metadata.
+- Build order: real FFmpeg worker -> durable job/event store -> private vertical slice -> one primary editorial engine -> transcript/highlight/reframe/captions -> human review UI -> secured private deployment. Do not begin public publishing or broad microservices prematurely.
