@@ -77,3 +77,15 @@ Specialist outputs must feed one evidence ledger and decision record. Research r
 - Compare alternatives using identical authorized fixtures and versioned metrics.
 - Keep engine-specific types out of the factory's public contract.
 - Require contract tests, failure-mode tests and an explicit rollback route before adopting an adapter.
+
+
+## Unified media production
+
+- Treat PSF as the control plane and media provenance authority; external tools are replaceable specialist workers.
+- Before routing a job, consult docs/integration/media-capability-registry-001.md and docs/architecture/ADR-002-unified-media-capability-architecture.md.
+- Use engine-routing for any multi-engine processing plan and animation-pipeline for 2D/3D/generative animation.
+- Keep original assets immutable; each derived asset needs a parent hash, transformation lineage, engine/model versions and independent validation.
+- Select the smallest processing graph justified by source defects and creative intent. Clean HD may bypass restoration; animation/generative transformation is a distinct workflow, not an automatic enhancement.
+- Treat HD/4K/8K as resolution profiles, never quality grades. Preserve colour/HDR/frame metadata and benchmark at matched display conditions.
+- Verify licences separately for code, plugins, models, checkpoints, datasets, fonts, music and generated outputs. No candidate becomes an approved dependency by appearing in a registry.
+- Require stage-level contract tests, representative fixtures, decode/playback checks, perceptual review and human approval. Publishing remains separately disabled.
