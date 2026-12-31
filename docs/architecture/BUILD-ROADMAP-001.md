@@ -79,4 +79,4 @@ Added three cooperating skills and the `psf_eval.growth_intelligence` contract m
 - audience/competitor outlier research using account-specific medians;
 - hook variants with visual, verbal and text layers, fidelity/payoff gates;
 - platform-native post packaging and separate analytics records.
-Source adoption report evaluates ScrapeCreators, Vyral Content Skills, OpenShortForm and Viral Camp. No paid API, scraper, social account or publisher was connected. CI evidence pending. Next: build first-party post/experiment persistence and ingest authorized platform analytics exports.
+Source adoption report evaluates ScrapeCreators, Vyral Content Skills, OpenShortForm and Viral Camp. No paid API, scraper, social account or publisher was connected. CI passed: unit workflow 125 passed/7 skipped and FFmpeg-enabled workflow 132 passed. Next: build first-party post/experiment persistence and ingest authorized platform analytics exports.
