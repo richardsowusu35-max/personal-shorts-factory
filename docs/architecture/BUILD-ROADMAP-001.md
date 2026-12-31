@@ -88,8 +88,9 @@ Added src/psf_eval/growth_store.py and tests. The SQLite pilot persists experime
 
 ## Next growth milestones
 
-- Mission 020: official first-party analytics import adapters (CSV first, then approved APIs), metric dictionaries and data-quality checks.
-- Mission 021: audience comment/topic evidence store, trend freshness/decay model and source-linked research briefs.
-- Mission 022: controlled hook experiment analysis with exposure-aware comparisons, confidence/uncertainty and repeated-test promotion rules.
-- Mission 023: operator growth dashboard and human review workflow.
-- Mission 024: optional authorized distribution adapters after platform policy, rights, account authorization, idempotency and human release checks. Publishing remains disabled until separately approved.
+- Mission 020: first-party analytics CSV normalization (explicit mappings, export hash and row provenance); implemented in psf_eval.growth_csv with tests. Next add approved API adapters only after platform permission review.
+- Mission 021: official analytics API adapters and platform-specific metric dictionaries, subject to current official documentation and account scopes.
+- Mission 022: audience comment/topic evidence store, trend freshness/decay model and source-linked research briefs.
+- Mission 023: controlled hook experiment analysis with exposure-aware comparisons, confidence/uncertainty and repeated-test promotion rules.
+- Mission 024: operator growth dashboard and human review workflow.
+- Mission 025: optional authorized distribution adapters after platform policy, rights, account authorization, idempotency and human release checks. Publishing remains disabled until separately approved.
