@@ -69,16 +69,10 @@ def validate_media_profile(profile: MediaProfile) -> list[str]:
         value = getattr(profile, name)
         if not isinstance(value, str) or not value.strip():
             errors.append(f"{name} is required")
-    if isinstance(profile.width, bool) or profile.width <= 0:
-        errors.append("width must be a positive integer")
-    if isinstance(profile.height, bool) or profile.height <= 0:
-        errors.append("height must be a positive integer")
-    if isinstance(profile.frame_rate_num, bool) or profile.frame_rate_num <= 0:
-        errors.append("frame_rate_num must be positive")
-    if isinstance(profile.frame_rate_den, bool) or profile.frame_rate_den <= 0:
-        errors.append("frame_rate_den must be positive")
-    if isinstance(profile.bit_depth, bool) or profile.bit_depth <= 0:
-        errors.append("bit_depth must be positive")
+    for name in ("width", "height", "frame_rate_num", "frame_rate_den", "bit_depth"):
+        value = getattr(profile, name)
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            errors.append(f"{name} must be a positive integer")
     if profile.duration_seconds is not None and (
         not isinstance(profile.duration_seconds, (int, float))
         or isinstance(profile.duration_seconds, bool)
@@ -90,10 +84,10 @@ def validate_media_profile(profile: MediaProfile) -> list[str]:
     if any(value is not None for value in audio_fields):
         if not profile.audio_codec:
             errors.append("audio_codec is required when audio metadata is present")
-        if profile.audio_channels is None or profile.audio_channels <= 0:
-            errors.append("audio_channels must be positive when audio metadata is present")
-        if profile.audio_sample_rate is None or profile.audio_sample_rate <= 0:
-            errors.append("audio_sample_rate must be positive when audio metadata is present")
+        if not isinstance(profile.audio_channels, int) or isinstance(profile.audio_channels, bool) or profile.audio_channels <= 0:
+            errors.append("audio_channels must be a positive integer when audio metadata is present")
+        if not isinstance(profile.audio_sample_rate, int) or isinstance(profile.audio_sample_rate, bool) or profile.audio_sample_rate <= 0:
+            errors.append("audio_sample_rate must be a positive integer when audio metadata is present")
     return errors
 
 
