@@ -229,3 +229,11 @@ PSF now includes an Agent Reach source-adoption assessment and a portable resear
 - [Campaign clipping operations skill](engineering/skills/campaign-clipping-operations/SKILL.md)
 
 Campaigns now have explicit contracts for objective, audience, message, CTA, rights-cleared source assets, selected platforms, platform-specific clip profiles, source timecodes, hook layers, context/fidelity checks and human approval. This is an orchestration foundation. It does not yet batch-run OpenShorts, create platform renders, operate a review UI or publish. See ADR-007 for the staged delivery plan.
+
+
+## Mission 028 — persistent campaign workspace
+
+- [Campaign workspace repository](src/psf_eval/campaign_workspace.py)
+- [Campaign workspace tests](tests/test_campaign_workspace.py)
+
+Mission 028 joins campaign briefs to the existing SQLite asset registry and durable job journal. It validates that source assets exist and carry the campaign's registered rights reference, persists platform-specific clip candidates and source timecodes, attaches existing jobs, records reviewer decisions and notes, and emits a campaign manifest with source hashes, job snapshots, clips and audit events. Campaign state transitions require all clips to be human-approved before campaign approval and an explicit authorization reference before the internal delivery-authorized state. The manifest explicitly keeps public publishing disabled. This is a local/single-node pilot repository, not a distributed production service or a full review UI.
