@@ -63,3 +63,7 @@ A machine-readable stage manifest, human-readable run report, verified artifacts
 ## Provenance
 
 Adapted conceptually from the strict tool discovery, inspect-before-transform, stage chaining and verify-before-delivery patterns in [timelapsetech/mediaskills](https://github.com/timelapsetech/mediaskills) and the workflow capabilities described by [video-db/skills](https://github.com/video-db/skills). No upstream scripts, SDK code or provider-specific assumptions are copied. VideoDB is not an approved PSF dependency.
+
+
+## Mission 016 — persistent asset registry
+Use `SQLiteAssetRegistry` during the local/single-node pilot. It shares the durable job-journal database and stores metadata only; media bytes remain in controlled storage. Before registration, verify the referenced file's byte size and SHA-256. Require an existing PSF job. Derived assets require a previously registered parent, matching rights record, and complete transformation/capability/parameter-digest/validation references. Registration is idempotent for the same asset/job/role and rejects conflicting identity or storage references. Use PostgreSQL only after a repository implementation and migration plan are validated; SQLite is not the multi-node production database.
