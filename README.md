@@ -201,3 +201,12 @@ This is a research and measurement foundation, not a viral guarantee. Publishing
 - [Growth source-adoption research](docs/research/audience-growth-source-adoption-001.md)
 
 PSF now has a durable local record for growth hypotheses, control/treatment hook variants, per-platform post records and source-linked analytics snapshots. This is a measurement foundation, not an automated publisher or a guarantee of reach. Platform integrations, actual audience experiments and analytics ingestion remain separate acceptance gates.
+
+
+### First-party analytics CSV ingestion
+
+- [CSV normalizer](src/psf_eval/growth_csv.py)
+- [CSV parser tests](tests/test_growth_csv.py)
+- [Analytics ingestion skill](engineering/skills/first-party-analytics-ingestion/SKILL.md)
+
+The importer uses explicit field mappings and preserves export hashes and row references. It parses owner-supplied exports only; it does not connect to social accounts or fetch data.
