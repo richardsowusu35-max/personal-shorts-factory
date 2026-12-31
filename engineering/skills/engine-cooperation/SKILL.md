@@ -39,3 +39,8 @@ A versioned ProcessingPlan DAG, compatibility report for every engine edge, capa
 
 ## Stop conditions
 Stop if rights, revision, licence/model terms or endpoint trust are unclear; if media contracts do not match; if a stage overwrites a protected artifact; if retries are unsafe; if compute/storage budgets are exceeded; or if an output fails independent QA.
+
+
+## Shared media interchange contract
+
+Use `psf_eval.engine_interop` for normalized media profiles, worker input requirements, hand-off compatibility checks and the specialist-stage adapter protocol. Obtain media facts from independent probing. Reject unknown required colour/HDR or audio metadata instead of guessing. A fake adapter may validate protocol behavior, but never present it as a real engine integration or media-quality test.
