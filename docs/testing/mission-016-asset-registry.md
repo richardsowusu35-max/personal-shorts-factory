@@ -1,6 +1,6 @@
 # Mission 016 — Persistent Asset Registry
 
-**Status:** Implemented; CI verification pending.
+**Status:** Implemented; unit and FFmpeg-enabled CI passed.
 **Branch:** mission-001/integration-foundation
 
 ## Added
@@ -30,5 +30,10 @@
 
 ## Tests
 Ten tests cover persistence/reopen, idempotency, changed file detection, job foreign keys, parent ordering, derived lineage, rights continuity, per-job asset listing and the validated-artifact registration bridge.
+
+## CI evidence
+- Unit workflow #173: **118 passed, 7 skipped** (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52944905677).
+- FFmpeg-enabled workflow #26: **125 passed** (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52944905656). FFmpeg 8.0.1 and FFprobe were installed and verified in the job.
+- The first test attempt revealed a fixture that changed both file length and hash; the fixture was corrected to isolate the hash-mismatch condition. The subsequent CI runs passed.
 
 The first CI attempt exposed a test-fixture issue: the changed file had a different byte size, so the size check correctly failed before the hash check. The fixture was corrected to mutate the bytes without changing length; the corrected workflow is running.
