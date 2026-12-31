@@ -105,3 +105,5 @@ See [External Skill Library Intake 001](../../docs/research/external-skill-libra
 ## Skill evaluation laboratory
 
 Use [Skill Evaluation Laboratory 001](../../docs/evaluation/skill-evaluation-lab-001.md) and `psf_eval.skill_evaluation` to validate paired baseline/treatment records. The module is a record contract and descriptive score calculator, not an agent runner or proof of skill efficacy. Treatment critical failures veto average scores. Do not mark skills effective until realistic paired runs and regression cases are reviewed.
+
+| [Engine cooperation](engine-cooperation/SKILL.md) | Connecting editorial forks, restoration, motion, animation and mastering workers through typed assets and tested processing graphs |
