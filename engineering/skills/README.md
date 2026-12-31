@@ -132,3 +132,8 @@ See [ADR-004: Complete Production Architecture](../../docs/architecture/ADR-004-
 ## Real execution workers
 
 The initial bounded FFmpeg transcode worker is in `psf_eval.ffmpeg_worker`. It writes a unique partial candidate, streams measured progress, supports cancellation and timeouts, independently probes and fully decodes output, verifies source hash stability and atomically promotes validated output. Use only after the dedicated FFmpeg-enabled integration workflow passes.
+
+
+## Durable job state
+
+Use `psf_eval.job_store.SQLiteJobStore` for local/single-node pilot persistence and `psf_eval.runtime_contracts` for state/event validation. The SQLite implementation is not a distributed scheduler or production PostgreSQL backend. See [Mission 012](../../docs/testing/mission-012-job-runtime.md).
