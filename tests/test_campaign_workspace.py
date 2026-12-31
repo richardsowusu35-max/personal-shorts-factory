@@ -149,3 +149,58 @@ def test_campaign_manifest_includes_job_snapshot(tmp_path):
     manifest = workspace.get_manifest("campaign-1")
     assert manifest["jobs"][0]["lifecycle"] == "created"
     assert manifest["jobs"][0]["purpose"] == "source-ingest"
+
+
+def test_review_notes_are_preserved_in_manifest(tmp_path):
+    _, _, _, workspace = setup(tmp_path)
+    workspace.create_campaign(brief())
+    workspace.add_clip(clip())
+    workspace.review_clip("campaign-1", "clip-1", outcome=ClipState.APPROVED,
+                          reviewer_id="editor-1", notes="Brand and context verified")
+    manifest = workspace.get_manifest("campaign-1")
+    assert manifest["clips"][0]["review_notes"] == "Brand and context verified"
+
+
+def test_campaign_state_machine_requires_human_approval_before_approval(tmp_path):
+    from psf_eval.campaigns import CampaignState
+    _, _, _, workspace = setup(tmp_path)
+    workspace.create_campaign(brief())
+    workspace.add_clip(clip())
+    workspace.transition_campaign("campaign-1", CampaignState.READY, actor_id="operator")
+    workspace.transition_campaign("campaign-1", CampaignState.PROCESSING, actor_id="operator")
+    workspace.transition_campaign("campaign-1", CampaignState.REVIEW_REQUIRED, actor_id="operator")
+    with pytest.raises(CampaignWorkspaceError, match="every campaign clip"):
+        workspace.transition_campaign("campaign-1", CampaignState.APPROVED, actor_id="operator")
+    workspace.review_clip("campaign-1", "clip-1", outcome=ClipState.APPROVED,
+                          reviewer_id="editor-1", notes="Reviewed")
+    assert workspace.transition_campaign(
+        "campaign-1", CampaignState.APPROVED, actor_id="campaign-owner"
+    ) == CampaignState.APPROVED
+
+
+def test_delivery_authorization_requires_explicit_reference(tmp_path):
+    from psf_eval.campaigns import CampaignState
+    _, _, _, workspace = setup(tmp_path)
+    workspace.create_campaign(brief())
+    workspace.add_clip(clip())
+    for state in (CampaignState.READY, CampaignState.PROCESSING, CampaignState.REVIEW_REQUIRED):
+        workspace.transition_campaign("campaign-1", state, actor_id="operator")
+    workspace.review_clip("campaign-1", "clip-1", outcome=ClipState.APPROVED,
+                          reviewer_id="editor-1", notes="Approved")
+    workspace.transition_campaign("campaign-1", CampaignState.APPROVED, actor_id="owner")
+    with pytest.raises(CampaignWorkspaceError, match="authorization reference"):
+        workspace.transition_campaign("campaign-1", CampaignState.DELIVERY_AUTHORIZED,
+                                      actor_id="owner")
+    workspace.transition_campaign("campaign-1", CampaignState.DELIVERY_AUTHORIZED,
+                                  actor_id="owner", authorization_ref="release-ticket-001")
+    manifest = workspace.get_manifest("campaign-1")
+    assert manifest["campaign"]["state"] == "delivery-authorized"
+    assert manifest["publication_enabled"] is False
+
+
+def test_invalid_campaign_transition_is_rejected(tmp_path):
+    from psf_eval.campaigns import CampaignState
+    _, _, _, workspace = setup(tmp_path)
+    workspace.create_campaign(brief())
+    with pytest.raises(CampaignWorkspaceError, match="invalid campaign transition"):
+        workspace.transition_campaign("campaign-1", CampaignState.COMPLETED, actor_id="operator")
