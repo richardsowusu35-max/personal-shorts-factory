@@ -105,3 +105,23 @@ def test_store_lists_events_after_cursor(tmp_path):
     following = transition_job(current, JobLifecycle.VALIDATING, occurred_at=NOW)
     store.append_event(event, following)
     assert [item.sequence for item in store.list_events("job-001", after_sequence=1)] == [2]
+
+
+def test_store_requires_file_backed_database_for_durability():
+    with pytest.raises(ValueError, match="file-backed"):
+        SQLiteJobStore(":memory:")
+
+
+def test_store_rejects_illegal_lifecycle_transition(tmp_path):
+    store = SQLiteJobStore(tmp_path / "jobs.sqlite")
+    current, first = created()
+    store.create_job(current, first)
+    event = make_event(2, JobEventType.JOB_COMPLETED)
+    invalid = JobSnapshot(
+        job_id="job-001", lifecycle=JobLifecycle.COMPLETED,
+        last_event_sequence=2, created_at=NOW, updated_at=NOW,
+    )
+    with pytest.raises(JobStoreError, match="invalid lifecycle transition"):
+        store.append_event(event, invalid)
+    assert store.get_snapshot("job-001") == current
+    assert len(store.list_events("job-001")) == 1
