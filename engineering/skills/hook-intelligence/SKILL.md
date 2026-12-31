@@ -49,3 +49,10 @@ For each candidate, record:
 
 ## Required output
 A ranked candidate-hook report with evidence, context checks, score definitions, human review and a control comparison. Never auto-publish or claim virality.
+
+
+## Growth-system handoff
+- For topic/audience/competitor research, hand off to `audience-growth-intelligence`.
+- For 6–10 three-layer opening variants and controlled tests, hand off to `hook-experiment-engineering`.
+- For destination-specific caption/metadata/export decisions, hand off to `platform-native-distribution`.
+- Keep source fidelity and promise-to-payoff as hard editorial gates. A high numerical hook score never overrides them.
