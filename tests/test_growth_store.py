@@ -141,3 +141,32 @@ def test_rejects_timezone_naive_timestamps(tmp_path):
         GrowthPlatform.TIKTOK,"format","objective","2026-12-31T10:00:00")
     with pytest.raises(GrowthStoreError,match="timezone"):
         store.create_experiment(bad)
+
+
+def test_cannot_add_hook_variant_after_experiment_starts(tmp_path):
+    store=ready_store(tmp_path)
+    with pytest.raises(GrowthStoreError,match="immutable"):
+        store.add_variant(variant(variant_id="late-variant",role="treatment"))
+
+
+def test_published_post_requires_platform_receipt(tmp_path):
+    store=setup(tmp_path)
+    store.create_experiment(experiment())
+    store.add_variant(variant())
+    store.set_experiment_status("exp-1","ready")
+    store.set_experiment_status("exp-1","running")
+    invalid=GrowthPostRecord("post-1","exp-1","v1",GrowthPlatform.YOUTUBE_SHORTS,
+        "account-channel-a",None,NOW,"talking-head-30s",MEDIA_HASH,"published",NOW)
+    with pytest.raises(GrowthStoreError,match="platform post reference"):
+        store.record_post(invalid)
+
+
+def test_metrics_only_allowed_after_publication(tmp_path):
+    store=ready_store(tmp_path)
+    draft=GrowthPostRecord("draft-post","exp-1","v1",GrowthPlatform.YOUTUBE_SHORTS,
+        "account-channel-a",None,NOW,"talking-head-30s",MEDIA_HASH,"draft",NOW)
+    store.record_post(draft)
+    invalid=MetricsSnapshot("draft-snap","draft-post",NOW,24.0,"creator_export",
+        "export://draft",{"views":10})
+    with pytest.raises(GrowthStoreError,match="published posts"):
+        store.record_metrics(invalid)
