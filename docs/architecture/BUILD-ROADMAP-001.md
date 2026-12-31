@@ -9,7 +9,7 @@
 | Mission | Deliverable | Exit evidence |
 |---|---|---|
 | 010 | FFprobe source inspector | Real generated fixture inspected by CI; malformed inputs fail safely |
-| 011 | FFmpeg execution worker | Real transcode, progress parsing, cancellation/timeout, output probe + full decode, immutable source |
+| 011 | FFmpeg execution worker | Real transcode, progress parsing, cancellation/timeout, output probe + full decode, immutable source | **Implemented; CI verification in progress** |
 | 012 | Durable job/event runtime | Persisted state machine, ordered events, idempotency, restart recovery tests |
 | 013 | Local private vertical slice | Authorized source -> inspect -> transcode -> artifact manifest -> private preview |
 | 014 | Primary editorial adapter (OpenShorts) | Async submit/poll/cancel, candidate normalization, rights gate, fixture end-to-end |
