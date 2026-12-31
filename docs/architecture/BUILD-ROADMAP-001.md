@@ -135,7 +135,7 @@ Implemented `src/psf_eval/campaign_workspace.py` and integration tests. The work
 
 ## Mission 029 — persistent campaign batch planner
 
-Added `src/psf_eval/campaign_batch.py` and tests. The planner creates a durable, idempotent batch plan with one task per registered campaign source. It re-verifies actual file size and SHA-256 against the asset registry, checks campaign readiness and rights-reference continuity, validates probed duration and enforces bounded OpenShorts clip count/duration parameters. Each task contains the local source reference, verified hash, rights record and engine request bounds. No engine submission occurs yet. Unit CI passed 180 tests with 7 FFmpeg-dependent skips; the latest FFmpeg-enabled workflow is pending.
+Added `src/psf_eval/campaign_batch.py` and tests. The planner creates a durable, idempotent batch plan with one task per registered campaign source. It re-verifies actual file size and SHA-256 against the asset registry, checks campaign readiness and rights-reference continuity, validates probed duration and enforces bounded OpenShorts clip count/duration parameters. Each task contains the local source reference, verified hash, rights record and engine request bounds. No engine submission occurs yet. Unit CI passed 180 tests with 7 FFmpeg-dependent skips; FFmpeg-enabled CI passed all 187 tests with FFmpeg 8.0.1 and FFprobe installed.
 
 ### Updated campaign execution sequence
 
