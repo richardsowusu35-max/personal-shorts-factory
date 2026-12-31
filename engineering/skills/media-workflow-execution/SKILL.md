@@ -43,6 +43,10 @@ Every stage record must include:
 - validation results and failure details;
 - next-stage eligibility.
 
+## Command-library discipline
+
+Use media-command-library before operating command wrappers or repository-provided scripts. Prefer read-only inspection first; verify exact script paths and executable versions; validate structured output; write to candidate paths; then independently probe, decode and inspect results. Missing binaries are not permission failures. Do not install a command library or upload private media to a hosted service without a separate dependency/security/rights decision.
+
 ## Required output
 
 A machine-readable stage manifest, human-readable run report, verified artifacts, unresolved defects and an explicit state: blocked, failed, needs review, accepted, or publication-authorized.
