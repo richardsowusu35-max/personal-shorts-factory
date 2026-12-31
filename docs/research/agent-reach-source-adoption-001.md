@@ -22,6 +22,10 @@ It is not an analytics truth source for a creator's private account, a publishin
 | `agent_reach/skill/references/sessions.md` | `97a97d8e4839d7b0cf6c027db413d5a1cfe79e0a` | Dedicated browser and session behavior |
 | `agent_reach/skill/references/capabilities.md` | `024b78ea286936e5452babdec3687cd9e622ba9b` | Declared vs verified coverage and per-platform limitations |
 | `docs/troubleshooting.md` | `e8f580c3fcbcbdf012e70490050375049f0ae6db` | Failure modes, rate limits, platform blocks and browser caveats |
+| `docs/cloakbrowser.md` | `ab4ff5941b1705531436be42287039309262b4a4` | Dedicated browser, per-site cookie/session behavior |
+| `agent_reach/runtime/manage.py` | `e783f403df2fa3e63080d45e4566f8edd89f3057` | Channel setup, session reuse and cookie-domain management |
+| `tests/test_unified_entry.py` | `c83d6e09fed3eea21f164b3e3be90c0541bed544` | Explicit import-existing session test |
+| `CHANGELOG.md` | `33a40676a343ba2157ea5d0163094156a76cc203` | Historical browser-cookie behavior and security fixes |
 | `LICENSE` | `85cfac9168cbcc87f55dc3939311e7f612e5c648` | Top-level MIT licence |
 
 ## Popularity and maturity signal
@@ -44,7 +48,7 @@ The current upstream docs disagree:
 - README and `agent_reach/skill/references/sessions.md` say the local browser can copy a site's cookie from Chrome into the dedicated browser.
 - `docs/troubleshooting.md` says personal Chrome sessions are never imported.
 
-This must be resolved by examining the exact pinned release implementation and asking upstream maintainers if needed. PSF will not import or handle browser cookies either way. The PSF integration boundary will use public anonymous retrieval, official APIs and owner-provided exports only.
+Additional source-level review found that the current docs/cloakbrowser.md describes read-only reuse of site cookies through a connected Browser Bridge, the skill reference includes an explicit `--import-existing` path, and tests include an import-existing session test. The changelog also records historical cookie-import behavior and a Bilibili-specific hardening change. Therefore the conflict is substantive, not merely wording: session behavior is channel-, release- and configuration-dependent. The exact runtime behavior must be reviewed per channel before any deployment. PSF will not import or handle browser cookies either way. The PSF integration boundary will use public anonymous retrieval, official APIs and owner-provided exports only.
 
 Other upstream guidance says the tool is read-only and does not post/comment/like/message, recommends caution with account login, and stops on platform blocks and rate limits. PSF preserves and strengthens these rules.
 
