@@ -194,3 +194,10 @@ Implemented `src/psf_eval/finishing_graph.py`, `tests/test_finishing_graph.py`, 
 - **M040:** matched-source professional benchmark and complete Ultra Pro campaign pilot.
 
 M037 is a planning contract, not a renderer, job scheduler or quality certification.
+
+
+## PSF Ultimate System Architecture 001
+
+The integrated target architecture is now documented in [PSF-ULTIMATE-SYSTEM-ARCHITECTURE-001.md](PSF-ULTIMATE-SYSTEM-ARCHITECTURE-001.md). It consolidates campaign, rights, asset/provenance, research, editorial, capability routing, durable runtime, specialist production, Ultra Pro QA, human review, private export, authorized distribution, analytics and learning into one control-plane architecture. It defines bounded contexts, canonical entities, state machines, worker interfaces, deployment evolution, security, observability and the M038–M050 delivery sequence.
+
+This document is the target architecture. It does not mark incomplete milestones as implemented. Use the ultimate-system-delivery skill to verify the branch, map work to existing code and execute one testable vertical slice at a time.
