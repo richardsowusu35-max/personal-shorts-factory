@@ -117,3 +117,14 @@ The current SQLite implementation is single-node pilot infrastructure. It is not
 4. Re-check each source file's SHA-256 and byte size; a changed file invalidates the plan.
 5. Store and inspect the plan before any external engine submission.
 6. Treat `planned` as a request specification only, not as a queued or running job.
+
+
+## Controlled engine submission
+
+1. Confirm the campaign is in `processing`, not merely `ready`.
+2. Inspect the persisted batch plan and verify source hashes.
+3. Obtain explicit operator confirmation that each source may be processed; pass the campaign's exact registered rights-record ID as the evidence reference.
+4. Submit through `CampaignBatchExecutor`. It rechecks source integrity immediately before upload.
+5. Inspect local PSF job IDs, remote engine IDs and task status in the campaign manifest.
+6. Do not resubmit tasks already marked `submitted`. Treat `submitted-unverified` as an incident requiring reconciliation, not a retry.
+7. Remember that mocked adapter tests do not prove a live OpenShorts service works. Polling, artifact retrieval, clip normalization and human review are separate gates.
