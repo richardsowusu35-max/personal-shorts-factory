@@ -137,3 +137,14 @@ The initial bounded FFmpeg transcode worker is in `psf_eval.ffmpeg_worker`. It w
 ## Durable job state
 
 Use `psf_eval.job_store.SQLiteJobStore` for local/single-node pilot persistence and `psf_eval.runtime_contracts` for state/event validation. The SQLite implementation is not a distributed scheduler or production PostgreSQL backend. See [Mission 012](../../docs/testing/mission-012-job-runtime.md).
+
+
+## Audience growth and distribution
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Audience growth intelligence](audience-growth-intelligence/SKILL.md) | Researching audience demand, competitor outliers, trends and comments | Evidence-linked outlier analysis and content briefs |
+| [Hook experiment engineering](hook-experiment-engineering/SKILL.md) | Generating and testing opening variants | Three-layer hook candidates, human scorecards and controlled experiment |
+| [Platform-native distribution](platform-native-distribution/SKILL.md) | Packaging approved clips for Shorts, Reels, TikTok and other destinations | Per-platform post package and analytics plan |
+
+See [Audience Growth Source Adoption 001](../../docs/research/audience-growth-source-adoption-001.md). Growth intelligence is a separate feedback loop: research demand → select a content angle → design hooks → produce and review → human-approved distribution → measure outcomes → update the next hypothesis. It does not guarantee virality or authorize automatic publishing.
