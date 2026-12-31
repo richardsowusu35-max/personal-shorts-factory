@@ -1,6 +1,6 @@
 # Mission 011 — Bounded FFmpeg Transcode Worker
 
-**Status:** Worker implemented; first integration run exposed an encoder-name vs bitstream-codec mismatch; mapping fix committed; verification rerun pending.
+**Status:** Worker implemented; encoder/codec interoperability defect fixed; FFmpeg-enabled integration suite passed.
 **Date:** 2026-12-31
 **Branch:** mission-001/integration-foundation
 
@@ -21,9 +21,9 @@
 
 The first FFmpeg-enabled integration run failed one test because FFmpeg's encoder name (libx264) differs from the codec name reported by FFprobe (h264). This is a genuine interoperability defect found by the test, not a passing result.
 
-The worker now normalizes the approved encoder identity to the probed codec identity. The fix is committed; a new CI run must confirm the real transcode passes before this worker is considered verified.
+The worker now normalizes the approved encoder identity to the probed codec identity. The subsequent FFmpeg-enabled CI run #9 passed **89 tests in 0.87s**, including the real transcode, independent probe, full decode, source-hash preservation, destination safety and cancellation cleanup tests.
 
-The ordinary unit workflow skips real FFmpeg integration tests when FFmpeg is not installed. The dedicated media workflow is the authoritative execution test.
+The dedicated media workflow is the authoritative execution test: https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52939852179. The ordinary unit workflow run #129 passed 84 tests and skipped five FFmpeg-dependent integration cases because its runner does not install FFmpeg: https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52939852140.
 
 ## Remaining hardening
 
