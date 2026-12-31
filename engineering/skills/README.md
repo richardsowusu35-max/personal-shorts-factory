@@ -80,3 +80,13 @@ Adapt principles to PSF; do not install or copy whole frameworks blindly. A repo
 For every imported code, prompt, workflow or skill, record its upstream URL, exact commit/version and review date, exact copied/adapted material, licence and local changes. Prefer original local procedures based on verified project requirements. Skill text, executable code, model weights and API use have separate provenance/licence considerations.
 
 Research recommends; implementation changes code; independent review challenges the change; verification reports actual results. Simulated council roles are not external expert approval.
+
+
+## Unified media production
+
+| Skill | Activate when | Required output |
+|---|---|---|
+| [Engine routing](engine-routing/SKILL.md) | Planning a workflow across editorial, restoration, motion, animation, generative and mastering engines | Versioned processing plan and evidence manifest |
+| [Animation pipeline](animation-pipeline/SKILL.md) | Producing 2D, 3D, motion graphics or generative animation | Animation production manifest, provenance and shot QA |
+
+See [ADR-002: Unified Media Capability Architecture](../../docs/architecture/ADR-002-unified-media-capability-architecture.md) and [Media Capability Registry 001](../../docs/integration/media-capability-registry-001.md). Candidate tools are not approved dependencies until their exact versions, licences, adapters, output quality and resource behavior pass the adoption gates.
