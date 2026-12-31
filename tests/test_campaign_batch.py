@@ -82,13 +82,23 @@ def test_batch_plan_detects_source_modified_after_registration(tmp_path):
 
 
 def test_batch_plan_rejects_duration_too_short_for_clip_profile(tmp_path):
-    source, workspace, planner = setup(tmp_path)
-    record = workspace.asset_registry.get("asset-1")
-    from dataclasses import replace
-    # Registering a changed probe for an existing asset is intentionally forbidden;
-    # a distinct source fixture is needed to represent a short asset.
-    assert record.asset.media_probe["duration_seconds"] == 240.0
-    assert source.exists()
+    _, workspace, _ = setup(tmp_path)
+    source = tmp_path / "short.mp4"
+    source.write_bytes(b"short-source")
+    asset = MediaAsset("asset-short", str(source), hashlib.sha256(source.read_bytes()).hexdigest(),
+        source.stat().st_size,
+        {"container": "mp4", "video_codec": "h264", "width": 1080, "height": 1920,
+         "duration_seconds": 8.0}, "rights-1")
+    workspace.asset_registry.register(asset, job_id="job-1", role="source",
+                                      created_at=datetime.now(timezone.utc).isoformat())
+    brief = CampaignBrief("campaign-short", "Short", CampaignObjective.EDUCATION,
+        "learners", "Teach a concept", "Learn more", ("youtube_shorts",),
+        ("asset-short",), "rights-1")
+    workspace.create_campaign(brief)
+    workspace.transition_campaign("campaign-short", CampaignState.READY, actor_id="owner")
+    planner = CampaignBatchPlanner(workspace)
+    with pytest.raises(CampaignBatchError, match="shorter than the requested minimum"):
+        planner.plan("campaign-short", plan_id="batch-short", clip_min_seconds=15)
 
 
 def test_batch_plan_conflicting_plan_id_is_rejected(tmp_path):
