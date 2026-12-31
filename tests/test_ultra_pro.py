@@ -85,3 +85,15 @@ def test_minor_defect_is_recorded_but_does_not_automatically_fail():
     defect = QualityDefect("minor-grain", DefectSeverity.MINOR, "Subtle visible grain", 2.0)
     result = evaluate_ultra_pro(assessment(defects=(defect,)), profile())
     assert result.status is GateStatus.PASS
+
+def test_profile_rejects_invalid_threshold_and_frame_rate():
+    with pytest.raises(ValueError, match="minimum_dimension_score"):
+        profile(minimum_dimension_score=-1)
+    with pytest.raises(ValueError, match="frame-rate"):
+        profile(minimum_fps=60, maximum_fps=24)
+
+
+def test_assessment_must_match_selected_profile():
+    result = evaluate_ultra_pro(assessment(profile_id="another-profile"), profile())
+    assert result.status is GateStatus.REVIEW_REQUIRED
+    assert "profile does not match" in " ".join(result.reasons)
