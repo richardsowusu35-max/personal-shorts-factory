@@ -39,3 +39,9 @@ Star counts are a snapshot from GitHub repository metadata on the date above, no
 
 ## Limitations
 These are measurement and workflow foundations. No platform accounts are connected, no audience dataset is loaded, no clips are published, and no viral performance has been measured. Hook scores are human-review rubrics, not predictions. Platform metrics and API capabilities must be checked against current official documentation before a live integration.
+
+
+## CI verification
+- Unit workflow #180: **125 passed, 7 skipped** (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52945232245).
+- FFmpeg-enabled workflow #28: **132 passed** with FFmpeg 8.0.1 and FFprobe installed (https://github.com/richardsowusu35-max/personal-shorts-factory/actions/runs/52945232251).
+- These tests verify contracts and analytics calculations. They do not prove that any clip has gained audience reach or that social-platform analytics ingestion is live.
