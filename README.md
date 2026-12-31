@@ -111,3 +111,10 @@ The first executable interoperability contracts are in `src/psf_eval/engine_inte
 - [FFmpeg-enabled CI workflow](.github/workflows/psf-live-media.yml)
 
 The inspector invokes FFprobe read-only, stores the source SHA-256 and byte size, normalizes probe metadata and retains the raw response. CI generates a synthetic media fixture and inspects it with real FFmpeg/FFprobe. This does not yet implement a worker queue, live progress dashboard, transcoder adapter, stream capture or publishing.
+
+
+### Mission 010 — live workflow foundation
+
+- [Live media workflow source adoption](docs/research/live-media-workflow-source-adoption-001.md)
+- [Mission 010 verification and limitations](docs/testing/mission-010-live-inspection.md)
+- FFprobe inspector and generated-media test are committed; the first CI run preceded the new integration test, so execution of that fixture remains unverified.
